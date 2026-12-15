@@ -1,52 +1,52 @@
 {
 "units": {
 "1": [
-"What Grade Are You In?",
-"학년·학교 장소"
+"I'm From Spain",
+"출신국가,인사말"
 ],
 "2": [
-"What Do You Want to Be?",
-"장래 희망"
+"Do You Want Some Soup?",
+"음식권하기"
 ],
 "3": [
-"When Is the Field Trip?",
-"날짜·행사"
+"Can I Sit Here?",
+"허락,요청"
 ],
 "4": [
-"He Has Short Curly Hair",
-"외모·옷차림"
+"Whose Bottle Is This?",
+"소유,묘사"
 ],
 "5": [
-"How Often Do You Exercise?",
-"빈도·생활 습관"
+"Let's Go Camping",
+"제안,권유"
 ],
 "6": [
-"I'm Going to Go on a Trip",
-"계획 말하기"
+"What Time Do You Get Up?",
+"일과,생활습관"
 ],
 "7": [
-"What Season Do You Like?",
-"계절과 이유"
+"I Went to the Beach",
+"과거"
 ],
 "8": [
-"I'm Faster Than You",
-"비교하기"
+"My Favorite Subject Is Science",
+"관심사 표현"
 ],
 "9": [
-"How Can I Get to the Museum?",
-"교통수단·길 안내"
+"What's in the Bedroom",
+"장소소개"
 ],
 "10": [
-"I'd Like to Have the Fruit Salad",
-"음식 주문과 맛"
+"Where Is the Bookstore?",
+"길안내"
 ],
 "11": [
-"Do You Know About Songpyeon?",
-"전통문화·권유"
+"I want to Be a Cook",
+"장래희망"
 ],
 "12": [
-"We Should Save the World",
-"환경·해야 할 일"
+"I Will Join a Ski Camp",
+"미래계획"
 ]
 },
 "questions": [
@@ -68,15 +68,15 @@
 "id": "b1",
 "unit": 1,
 "lv": 1,
-"q": "\"sixth\"의 뜻은?",
+"q": "\"backpack\"의 뜻은?",
 "options": [
-"여섯 번째",
-"여섯",
-"육십",
-"열여섯"
+"가방",
+"지갑",
+"등",
+"뒤에"
 ],
 "answer": 0,
-"explain": "sixth = 여섯 번째. the sixth grade = 6학년"
+"explain": "backpack = 가방"
 },
 {
 "id": "b2",
@@ -124,15 +124,15 @@
 "id": "b5",
 "unit": 1,
 "lv": 1,
-"q": "\"third\"의 뜻은?",
+"q": "\"touch\"의 뜻은?",
 "options": [
-"세 번째",
-"셋",
-"서른",
-"열셋"
+"만지다",
+"세다",
+"가다",
+"돌다"
 ],
 "answer": 0,
-"explain": "third = 세 번째. the third floor = 3층"
+"explain": "touch = 만지다"
 },
 {
 "id": "b6",
@@ -3372,12 +3372,12 @@
 "words": {
 "1": [
 [
-"grade",
-"학년"
+"scissors",
+"가위"
 ],
 [
-"floor",
-"층"
+"block",
+"블럭"
 ],
 [
 "music",
@@ -3392,8 +3392,8 @@
 "도서관"
 ],
 [
-"third",
-"세 번째"
+"Thursday",
+"목요일"
 ],
 [
 "classroom",
@@ -3460,8 +3460,8 @@
 "12월"
 ],
 [
-"talent",
-"재능"
+"breakfast",
+"아침"
 ],
 [
 "trip",
@@ -3474,12 +3474,12 @@
 ],
 "4": [
 [
-"curly",
-"곱슬곱슬한"
+"dinner",
+"저녁"
 ],
 [
 "straight",
-"곧은, 생머리의"
+"곧은,똑바로"
 ],
 [
 "glasses",
@@ -3502,8 +3502,8 @@
 "머리카락"
 ],
 [
-"wearing",
-"입고 있는"
+"favorite",
+"가장좋아하는"
 ]
 ],
 "5": [
@@ -3610,42 +3610,42 @@
 ],
 "8": [
 [
-"faster",
-"더 빠른"
+"kitchen",
+"주방"
 ],
 [
-"taller",
-"키가 더 큰"
+"bathroom",
+"화장실,욕실"
 ],
 [
-"heavy",
-"무거운"
+"bathtub",
+"욕조"
 ],
 [
 "strong",
 "힘이 센"
 ],
 [
-"bigger",
-"더 큰"
+"garden",
+"정원"
 ],
 [
-"smaller",
-"더 작은"
+"chair",
+"의자"
 ],
 [
-"slow",
-"느린"
+"bookshelf",
+"책장"
 ],
 [
-"than",
-"~보다"
+"twelve",
+"12"
 ]
 ],
 "9": [
 [
-"subway",
-"지하철"
+"guitar",
+"기타"
 ],
 [
 "museum",
@@ -3712,24 +3712,24 @@
 ],
 "11": [
 [
-"hanbok",
-"한복"
+"candy",
+"사탕"
 ],
 [
-"songpyeon",
-"송편"
+"chicken",
+"치킨"
 ],
 [
 "kimchi",
 "김치"
 ],
 [
-"Chuseok",
-"추석"
+"steak",
+"스테이크"
 ],
 [
-"hanji",
-"한지"
+"borrow",
+"빌리다"
 ],
 [
 "together",
@@ -3740,30 +3740,30 @@
 "문화"
 ],
 [
-"traditional",
-"전통적인"
+"bring",
+"데려오다"
 ]
 ],
 "12": [
 [
-"save",
-"구하다, 아끼다"
+"drink",
+"마시다"
 ],
 [
-"recycle",
-"재활용하다"
+"toothbrush",
+"칫솔"
 ],
 [
-"trash",
-"쓰레기"
+"textbook",
+"교과서"
 ],
 [
-"plant",
-"심다"
+"bottle",
+"병"
 ],
 [
-"energy",
-"에너지"
+"homework",
+"숙제"
 ],
 [
 "water",
@@ -3774,8 +3774,8 @@
 "지구"
 ],
 [
-"plastic",
-"플라스틱"
+"beach",
+"해변"
 ]
 ]
 },
@@ -3800,8 +3800,8 @@
 ],
 "3": [
 [
-"Today is the fifth day. Please come now!",
-"오늘은 5일째예요. 지금 와 주세요!"
+"Today is Wednesday. Please come now!",
+"오늘은 수요일이예요. 지금 와 주세요!"
 ]
 ],
 "4": [
@@ -3812,13 +3812,13 @@
 ],
 "5": [
 [
-"We exercise every day. We can run fast!",
-"우리는 매일 운동해요. 빨리 달릴 수 있어요!"
+"We exercise every day. We can run!",
+"우리는 매일 운동해요. 달릴 수 있어요!"
 ]
 ],
 "6": [
 [
-"We are going to go home. Please help us!",
+"We will come home. Please help us!",
 "우리는 집에 갈 거예요. 도와주세요!"
 ]
 ],
@@ -3842,20 +3842,20 @@
 ],
 "10": [
 [
-"I'd like to go home, please!",
+"I want to go home, please!",
 "나는 집에 가고 싶어요!"
 ]
 ],
 "11": [
 [
-"Do you know about Z-School? Please help us!",
-"Z-스쿨을 아나요? 도와주세요!"
+"Let's go home! Please help us!",
+"집으로 가요! 도와주세요!"
 ]
 ],
 "12": [
 [
-"We should leave now. Don't forget to save us!",
-"우리는 지금 떠나야 해요. 우리를 구하는 것을 잊지 마세요!"
+"We will leave now. Don't forget to save us!",
+"우리는 지금 떠날거예요. 우리를 구하는 것을 잊지 마세요!"
 ]
 ]
 }

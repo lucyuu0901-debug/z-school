@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Z-스쿨 · TV 화면</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--dark:#04393b;--mint:#c6f7df;--cream:#f8f7eb;--red:#f6464a;--teal:#02a598;--ink:#0d1a17}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#061f20;overflow:hidden;font-family:'Jua',sans-serif;color:var(--ink)}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#st{position:relative;width:1600px;height:900px;flex:none;overflow:hidden}
+#bg{position:absolute;inset:0;background:url(img/scene.webp) center/100% 100%;filter:blur(3px) brightness(.85);transform:scale(1.03);transition:filter 1s}
+#dim{position:absolute;inset:0;transition:background 1s}
+.night #bg{filter:blur(4px) brightness(.3) saturate(.6)}
+.night #dim{background:radial-gradient(ellipse at 50% 50%,rgba(5,10,40,.1),rgba(0,0,20,.7))}
+.moon #dim{background:radial-gradient(ellipse at 50% 40%,rgba(160,0,10,.15),rgba(90,0,0,.75))}
+.pill{position:absolute;display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;background:linear-gradient(#06484a,#033033);height:92px;top:22px;font-size:40px;
+  clip-path:polygon(22px 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,22px 100%,0 50%);box-shadow:inset 0 0 0 4px #5fd3b6}
+.pill b{font-family:'Nunito',sans-serif;font-weight:900;font-size:52px}
+#pDay{left:30px;width:470px}
+#pTime{left:540px;width:520px;background:linear-gradient(#d5fce6,#bdf5d6);color:var(--ink)}
+#pTime b{font-size:62px}
+#pCnt{left:1100px;width:470px}
+.box{position:absolute;background:var(--cream);border-radius:26px;box-shadow:0 0 0 7px #3fb39a,0 0 0 13px #04393b;padding:16px 22px}
+#mapBox{left:30px;top:134px;width:1000px;height:640px}
+#mapBox h2,#side h2{margin:0 0 10px;font-size:32px;font-weight:normal}
+.tmap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;height:510px}
+.tz{position:relative;border-radius:20px;background:linear-gradient(#e9fbf2,#cdf3e1);box-shadow:inset 0 -8px 0 #7fcab3;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px}
+.tz .ic{font-size:60px;line-height:1.1}
+.tz .bar{position:absolute;right:12px;top:10px;background:#fff;border-radius:12px;padding:2px 12px;font-size:30px}
+.tz.lock{background:#dde2df;box-shadow:inset 0 -8px 0 #aab3ae;color:#5d6965}
+.tz.hit{background:linear-gradient(#ffd0d0,#ff9d9d);box-shadow:inset 0 -8px 0 #e06060;animation:shake .5s 3}
+.tz.def{background:linear-gradient(#fff4b8,#ffe27a);box-shadow:inset 0 -8px 0 #d1a92c}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#side{position:absolute;left:1068px;top:128px;width:480px;height:640px;background:url(img/design-b/vaccine-board.webp) center/100% 100%}
+#side>*{position:absolute}
+.vb-k{left:16%;top:36.8%;width:69.5%;height:5%;display:flex;align-items:center;justify-content:center;font-size:24px}
+#side .vac{left:7%;top:45.5%;width:86%;height:11%;margin:0;gap:4px;align-items:center}
+#side .vac span{flex:1;max-width:46px;height:54px;font-size:32px;border:0;border-radius:0;background:url(img/design-b/k-square.webp) center/100% 100%}
+#side .vac span.f{background-image:url(img/design-b/k-tile.webp);color:#0d2b26}
+.vb-bar{left:9%;top:58.5%;width:83%;height:11%;display:flex;align-items:center;gap:10px}
+.vb-bar img{width:56px;height:62px;object-fit:contain}
+.vb-bar .trk{flex:1;height:32px;background:url(img/design-b/k-track.webp) center/100% 100%;padding:6px 10px}
+.vb-bar .trk i{display:block;height:100%;width:0;background:url(img/design-b/k-fill.webp) center/100% 100%;transition:width .5s}
+.vb-bar span{font-size:26px;white-space:nowrap}
+#side .vdone{left:11%;top:81%;width:78%;height:9%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#0b5c4c;letter-spacing:1px}
+#pic{position:absolute;inset:0;z-index:5;background:center/100% 100% no-repeat;display:none}
+#pic.on{display:block}
+#st[data-scene] #board2{display:block}
+.vac{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.vac span{width:56px;height:66px;border-radius:12px;background:#fff;border:4px solid #8fd8c1;font-family:'Nunito',sans-serif;font-weight:900;font-size:42px;display:flex;align-items:center;justify-content:center}
+.vac span.f{background:#fff3bf;border-color:#fab005}
+.vko{text-align:center;font-size:24px;color:#2c4a43}
+.vdone{text-align:center;font-family:'Nunito',sans-serif;font-weight:900;font-size:22px;color:#2b8a3e;min-height:28px}
+.log{flex:1;overflow:hidden;font-size:24px;line-height:1.45;margin-top:10px;border-top:3px dashed #bfe6d6;padding-top:8px}
+.log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log .bad{color:#c92a2a}.log .good{color:#2b8a3e}.log .hero{color:#e8590c}.log .moon{color:#a61e4d}.log .supply{color:#5f3dc4}
+#ticker{position:absolute;left:40px;right:40px;bottom:30px;height:64px;border-radius:32px;background:rgba(4,57,59,.92);color:#fff;font-size:32px;display:flex;align-items:center;justify-content:center}
+#big{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:rgba(3,25,25,.82);opacity:0;pointer-events:none;transition:opacity .6s;padding:40px}
+#big.on{opacity:1}
+#big .t1{font-size:56px}
+#big .t2{font-size:96px;line-height:1.15;margin:10px 0;text-shadow:0 6px 0 rgba(0,0,0,.35)}
+#big .t3{font-size:36px;line-height:1.5;max-width:1300px}
+#big .sos{font-family:'Nunito',sans-serif;font-weight:900;font-size:62px;background:#fff;color:var(--ink);border-radius:24px;padding:16px 32px;margin:16px 0;border:6px dashed #ff922b}
+#big table{font-size:34px;margin-top:10px;border-collapse:collapse}
+#big td{padding:4px 22px}
+.heli{position:absolute;width:300px;height:190px;top:30px;left:-320px;background:url(img/design-b/rescue-helicopter.webp) center/contain no-repeat;animation:heli 7s linear infinite}
+@keyframes heli{to{left:1800px}}
+#snd{position:absolute;right:16px;bottom:110px;z-index:9;border:0;border-radius:16px;padding:10px 16px;font-family:'Jua';font-size:22px;background:#ffe27a;cursor:pointer}
+#fs{position:absolute;right:16px;top:124px;z-index:9;border:0;border-radius:50%;width:52px;height:52px;font-size:24px;background:rgba(255,255,255,.7);cursor:pointer}
+#err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#fff;font-size:36px;background:#061f20;text-align:center;padding:40px}
+
+.pill{background:none!important;clip-path:none!important;box-shadow:none!important;height:100px!important;top:16px!important;justify-content:flex-start!important;padding:0 6px!important;font-size:36px!important;border-style:solid!important;border-color:transparent!important}
+#pDay{border-image:url(img/x/date-pill.webp) 0 50 0 200 fill / 0 26px 0 96px stretch;border-width:0 26px 0 96px!important;width:440px!important;left:30px!important}
+#pTime{border-image:url(img/x/timer-pill.webp) 0 50 0 200 fill / 0 26px 0 96px stretch;border-width:0 26px 0 96px!important;width:420px!important;left:590px!important;color:#0d2b26!important;justify-content:center!important}
+#pCnt{border-image:url(img/x/team-count-pill.webp) 0 50 0 290 fill / 0 26px 0 138px stretch;border-width:0 26px 0 138px!important;width:500px!important;left:1070px!important;font-size:32px!important}
+.pill b{color:#ffe14d}#pTime b{color:#0d2b26;font-size:62px}
+.pill .tv-badge{display:none}
+#st[data-scene] #board2>*{position:absolute;display:flex;white-space:normal;align-items:center;justify-content:center;text-align:center;font-family:'Jua',sans-serif}
+.lb-h{left:200px;top:240px;width:1200px;height:100px;font-size:52px;color:#effff7}
+.lb-c{top:376px;height:256px;width:260px;flex-direction:column;gap:6px;color:#0d2b26}
+.lb-c small{font-size:30px;color:#2b5a50}.lb-c b{font-size:96px;font-family:'Nunito',sans-serif;font-weight:900;color:#e03131;line-height:1}
+.lb-c b.code{font-size:86px;letter-spacing:2px}.lb-c b.u{font-size:40px;color:#0d2b26;font-family:'Jua',sans-serif;font-weight:normal;line-height:1.2;white-space:normal}
+.lb-c span{font-size:32px;line-height:1.55}
+.lb-c.c0{left:234px}.lb-c.c1{left:522px}.lb-c.c2{left:810px}.lb-c.c3{left:1106px}
+.lb-f{left:230px;top:668px;width:1140px;height:100px;font-size:30px;color:#0d2b26;line-height:1.3;overflow:hidden}
+.eb-a{left:207px;top:93px;width:230px;height:80px;transform:rotate(7.9deg);line-height:1;font-size:50px;color:#fff;text-shadow:0 0 12px #fff,0 0 26px #ff4d4d;animation:pulse .7s infinite alternate}
+.eb-s{left:1040px;top:150px;width:420px;height:244px;flex-direction:column;gap:10px;color:#0d2b26}
+.eb-s b{font-size:58px;font-weight:normal;color:#e03131}.eb-s span{font-size:26px;line-height:1.4}
+.eb-b{left:1030px;top:460px;width:440px;height:62px;font-size:28px;color:#effff7}
+.rs-h{left:720px;top:98px;width:700px;height:116px;font-size:64px;color:#fff}
+.rs-p{left:620px;top:250px;width:870px;height:440px;flex-direction:column;gap:18px;color:#0d2b26;padding:0 20px}
+.rs-p small{font-size:32px;color:#2b5a50}.rs-p b{white-space:normal;max-width:820px;font-family:Nunito,sans-serif;font-weight:900;font-size:50px;line-height:1.2;border:5px dashed #ff922b;border-radius:20px;padding:14px 24px;background:#fff}
+.rs-p span{font-size:34px}.rs-p .who{font-size:26px;color:#2b8a3e;max-height:80px;overflow:hidden}
+.rs-f{left:610px;top:760px;width:890px;height:84px;font-size:44px;color:#0d2b26}.rs-f b{color:#e03131;font-weight:normal;margin:0 8px}
+.ov-b2{left:672px;top:684px;width:752px;height:126px;font-size:60px;color:#fff;text-shadow:0 4px 0 rgba(120,0,10,.35)}
+[data-win="vaccine"] .ov-b2{left:768px;top:693px;width:688px;height:108px}
+#tmap.day{background-image:url(img/v3/day-map.webp)}
+</style>
+<link rel="stylesheet" href="design-b.css">
+<link rel="stylesheet" href="layout-b.css">
+</head>
+<body class="design-tv">
+<div id="wrap"><div id="st">
+  <div id="bg"></div><div id="dim"></div>
+  <div class="pill" id="pDay">🏫 대기실</div>
+  <div class="pill" id="pTime">⏱ <b>--:--</b></div>
+  <div class="pill" id="pCnt">🧑 <b>0</b> &nbsp; 🧟 <b>0</b></div>
+  <div class="box" id="mapBox"><h2>🗺 학교 지도 <span style="font-size:24px;color:#456">· 구역별 바리케이드</span></h2><div class="bmap" id="tmap"></div></div>
+  <div id="side"><div class="vb-k" id="vko"></div><div class="vac" id="vac"></div><div class="vb-bar"><img src="img/design-b/ic-vial.png" alt=""><div class="trk"><i id="vfill"></i></div><span id="vcnt"></span></div><div class="vdone" id="vdone"></div></div>
+  <div id="pic"><div id="board2"></div></div>
+  <div id="ticker">반 코드를 넣고 입장해요!</div>
+  <div id="big"></div>
+  <button id="snd" onclick="sndOn()">🔊 소리 켜기</button>
+  <button id="fs" onclick="fsT()">⛶</button>
+  <div id="err"></div>
+</div></div>
+<script>
+const ZG={cls:[20,22.5,40,42.5],sci:[40.8,22.5,59.7,42.5],roof:[60.6,22.5,81,42.5],lib:[20,44,40,62.5],com:[40.8,44,59.7,62.5],mus:[60.6,44,82,62.5],gym:[18.5,64,40,84.5],nur:[40.8,64,59.7,84.5],caf:[60.6,64,82,84.5]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=new URLSearchParams(location.search),TK=P.get('t'),CLS=P.get('cls')||'6-1';
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);$('st').style.transform=`scale(${s})`}addEventListener('resize',fit);fit();
+function fsT(){const d=document.documentElement;if(!document.fullscreenElement)d.requestFullscreen&&d.requestFullscreen();else document.exitFullscreen()}
+let ac=null,snd=false,D=null,endAt=0,lastSt='',lastDay=0,bigKey='',beat=0,picKey='';
+function sndOn(){snd=!snd;$('snd').textContent=snd?'🔇 소리 끄기':'🔊 소리 켜기';try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
+function tone(f,d,type,vol,when){if(!snd||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.value=vol||.2;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+(when||0);o.start(t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.stop(t+d)}
+function heart(){tone(62,.18,'sine',.5);tone(55,.22,'sine',.45,.25)}
+function siren(){for(let i=0;i<6;i++){tone(700,.25,'square',.05,i*.5);tone(900,.25,'square',.05,i*.5+.25)}}
+async function poll(){
+  try{const r=await fetch(`api/tv?t=${encodeURIComponent(TK)}&cls=${encodeURIComponent(CLS)}`);const d=await r.json();if(!r.ok)throw new Error(d.error);$('err').style.display='none';D=d;endAt=performance.now()+d.left;draw(d)}
+  catch(e){$('err').style.display='flex';$('err').textContent='📺 '+e.message}
+}
+const PH={lobby:'🏫 대기실',role:'📢 긴급 방송',day:'☀️ DAY',night:'🌙 NIGHT',morning:'🌅 MORNING',rescue:'🚁 RESCUE',over:'🏁 GAME OVER'};
+function draw(d){
+  const st=$('st');st.dataset.phase=d.status;st.classList.toggle('night',d.status==='night');st.classList.toggle('moon',d.status==='night'&&d.moon);
+  const phaseLabel={day:'낮',night:d.moon?'보름달':'밤',morning:'아침'}[d.status];
+  const badge=name=>`<img class="tv-badge" src="img/design-b/${name}.webp" alt="">`;
+  $('pDay').innerHTML=phaseLabel?`<span>${d.day}일째 · ${phaseLabel}</span>`:`<span>${PH[d.status].replace(/^\S+\s/,'')}</span>`;
+  $('pCnt').innerHTML=d.status!=='lobby'
+    ?`<span>사람 <b>${d.humans}</b> · 좀비 <b>${d.zombies}</b></span>`:`<span>접속 <b>${d.online}</b>명</span>`;
+  $('tmap').classList.toggle('day',!['night'].includes(d.status));
+  const mo=d.morning||{};const hit=new Set((mo.attacked||[]).map(a=>a.zone)),def=new Set((mo.defended||[]).map(a=>a.zone));
+  $('tmap').innerHTML=d.map.map(z=>{const q=ZG[z.id];if(!q)return'';return `<div class="bz ${d.status==='morning'&&hit.has(z.name)?'hit':''} ${d.status==='morning'&&def.has(z.name)?'def':''}" style="left:${q[0]}%;top:${q[1]}%;width:${q[2]-q[0]}%;height:${q[3]-q[1]}%">${z.locked?'':`<span class="b"><img class="pic" src="img/design-b/it-barri.png" alt="">${z.bar}</span>`}<span class="n">${z.locked?'🚁 '+d.cfg.days+'일째 구조':z.icon+' '+esc(z.name)}</span></div>`}).join('');
+  const v=d.vac;
+  if(v){$('vac').innerHTML=v.cur<v.n?v.letters.map(x=>`<span class="${x?'f':''}">${x||''}</span>`).join(''):'<div style="font-size:44px">💉 완성!</div>';$('vko').innerHTML=v.cur<v.n?`단어 ${v.cur+1} / ${v.n} &nbsp;<span style="color:#2b8a76">|</span>&nbsp; 뜻: ${esc(v.ko||"?")}`:'모든 단어 완성!';$('vfill').style.width=(v.total?Math.round(v.got/v.total*100):0)+'%';$('vcnt').textContent=`조각 ${v.got} / ${v.total}`;$('vdone').textContent=v.done.join(' · ')}
+  else{$('vac').innerHTML='<div style="font-size:26px;color:#456">게임이 시작되면 나타나요</div>';$('vko').textContent='';$('vfill').style.width='0';$('vcnt').textContent='';$('vdone').textContent=''}
+  const lastLog=d.log.length?d.log[d.log.length-1].t:'';
+  let tk='';
+  if(d.status==='lobby')tk=`학생 주소로 들어와 반 코드 ${esc(d.code)} 를 넣어요 · 지금 ${d.online}명`;
+  else if(d.status==='day')tk='☀️ 문제를 풀어요! 사람은 보급품, 좀비는 감염 에너지를 모아요';
+  else if(d.status==='night')tk=d.moon?'🌕 피의 보름달! 오늘 밤 좀비 공격력 2배!':'🌙 사람은 숨을 곳을, 좀비는 공격할 구역을 골라요…';
+  else if(d.status==='morning')tk=`🌅 사람 ${d.humans}명 · 좀비 ${d.zombies}명`;
+  else if(d.status==='rescue')tk='🚁 사람들은 옥상에서 영어 SOS 문장을 보내요!';
+  else if(d.status==='over')tk='🏁 수고했어요!';
+  if(d.supply)tk=`📦 보급 상자 투하! 먼저 맞힌 3명 ${d.supply.winners.length?'· '+d.supply.winners.map(esc).join(', '):''}`;
+  if(lastLog&&!['lobby','over'].includes(d.status)&&!d.supply)tk=esc(lastLog);
+  if(d.paused)tk='⏸ 선생님이 잠시 멈췄어요';
+  $('ticker').innerHTML=tk;
+  /* 큰 발표 */
+  let html='',key=d.status+d.day;
+  if(d.status==='lobby'){html=`<div class="t1">🧟 Z-스쿨: 영어로 살아남기</div><div class="t2">반 코드 <span style="color:#ff6b6b;font-family:Nunito,sans-serif">${esc(d.code)}</span></div><div class="t3">게임 입장 → 반 코드 → 이름<br>지금 <b>${d.online}</b>명이 들어왔어요</div>`;key='lobby'+d.code+d.online}
+  else if(d.status==='role'){html=`<div class="t1">📢 긴급 방송!</div><div class="t2">우리 학교에 Z-바이러스가 퍼졌습니다!</div><div class="t3">감염된 학생은 영어를 잊고 "Uhhh…"만 말하는 좀비가 됩니다.<br>내 역할은 내 태블릿에서만 확인해요. 친구에게 보여 주지 마세요!</div>`;if(lastSt!=='role')siren()}
+  else if(d.status==='rescue'){const r=d.rescue||{};html=`<div class="heli"></div><div class="t1">🚁 구조 헬기가 왔어요! 옥상에서 SOS를 보내요</div><div class="sos">${esc(r.sentence||'')}</div><div class="t3">${esc(r.ko||'')}<br>구조 요청 성공 <b>${(r.ok||[]).length}</b> / ${r.need||0}명 ${(r.ok||[]).length?'· '+r.ok.map(esc).join(', '):''}</div>`;key+='r'+(r.ok||[]).length}
+  let pic='';const big0=$('big');
+  const IC=k=>`<img class="mic" src="img/design-b/ic-${k}.png" alt="">`,II=k=>`<img class="mic" src="img/design-b/it-${k}.png" alt="">`;
+  const moHTML=(day,inf,evH,meH,hum,zom,last)=>`<div class="mo-t">${day}일째 아침</div>${inf?`<div class="mo-inf">감염 <b>${inf}명</b></div>`:'<img class="mo-zero" src="img/v3/zero.png" alt="">'}<div class="mo-pn"><div class="lst">${evH}</div><div class="cnt">${IC('people')}사람 <b>${hum}</b><i></i>${IC('zface')}좀비 <b>${zom}</b></div></div><div class="mo-pm">${meH}</div><div class="mo-b" id="moBtn">${last?'옥상으로':'낮 퀘스트로'}</div>`;
+  const UN=d.units&&d.units.length<12?d.units.join('·')+'단원':'1~12단원 전체';
+  if(d.status==='lobby'){pic=`<div class="lb-h">🧟 Z-스쿨: 영어로 살아남기 · ${esc(d.cls.split('-')[0])}학년 ${esc(d.cls.split('-')[1])}반</div>
+    <div class="lb-c c0"><small>반 코드</small><b class="code">${esc(d.code)}</b></div><div class="lb-c c1"><small>들어온 친구</small><b>${d.online}</b><small>명</small></div>
+    <div class="lb-c c2"><small>오늘 복습</small><b class="u">${UN}</b></div><div class="lb-c c3"><small>입장 방법</small><span>① 게임 입장<br>② 반 코드 4자리<br>③ 이름 쓰기</span></div>
+    <div class="lb-f">${d.players.filter(p=>p.online).slice(0,28).map(p=>esc(p.name)).join(' · ')||'선생님이 게임 시작을 누르면 시작돼요'}</div>`;
+    st.dataset.scene='lb';$('pic').className='on';$('pic').style.backgroundImage='url(img/x/lobby.webp)';key='lb'+d.code+d.online+UN}
+  else if(d.status==='role'){pic=`<div class="eb-a">ON AIR</div><div class="eb-s"><b>긴급 방송!</b><span>우리 학교에 Z-바이러스가 퍼졌습니다!<br>감염된 학생은 영어를 잊고<br>"Uhhh…"만 말하는 좀비가 돼요.</span></div><div class="eb-b">내 역할은 내 태블릿에서만 확인해요!</div>`;
+    st.dataset.scene='eb';$('pic').className='on';$('pic').style.backgroundImage='url(img/x/emergency-broadcast.webp)';key='eb'}
+  else if(d.status==='rescue'){const r=d.rescue||{},ok=r.ok||[];pic=`<div class="rs-h">🚁 구조 요청 시간!</div><div class="rs-p"><small>옥상에서 이 문장을 정확히 입력해 헬기를 불러요</small><b>${esc(r.sentence||'')}</b><span>${esc(r.ko||'')}</span><div class="who">${ok.map(esc).join(' · ')}</div></div><div class="rs-f">구조 요청 성공 <b>${ok.length}</b> / ${r.need||0}명</div>`;
+    st.dataset.scene='rs';$('pic').className='on';$('pic').style.backgroundImage='url(img/x/rescue-sos.webp)';key='rs'+ok.length}
+  else if(d.status==='morning'){const inf=(mo.infected||[]).length;
+    const ev=[...(mo.attacked||[]).map(a=>[IC('virus'),a.zone+' 감염 <em>'+a.n+'명</em>']),...(mo.defended||[]).map(a=>[II('shield'),a.zone+' 방어 성공']),...(mo.sabotaged||[]).map(z=>[II('hammer'),z+' 바리케이드 부서짐']),...(mo.empty||[]).map(a=>[II('shield'),a.zone+' 텅 빔'])];
+    pic=moHTML(d.day,inf,ev.slice(0,4).map(e=>`<div class="ln">${e[0]}<span>${e[1]}</span></div>`).join('')||'<div class="ln"><span>조용한 밤이었어요</span></div>',
+      `<div class="ln me">${II('box')}<span>${v?`백신 조각 ${v.got} / ${v.total}<br>완성 단어 ${v.done.length} / ${v.n}`:''}</span></div>`,d.humans,d.zombies,d.day>=d.cfg.days);
+    st.dataset.scene='mo';$('pic').className='on';$('pic').style.backgroundImage=inf?'url(img/design-b/morning.webp)':'url(img/v3/morning-zero.webp)';key='mo'+d.day+inf}
+  else if(d.status==='over'&&d.results&&d.results.winner){const R=d.results,w=R.winner,res=R.players.filter(p=>p.rescued).length;
+    pic=`<div class="ov-t">${w==='human'?'사람 팀 승리!':'좀비 팀 <span>승리!</span>'}</div><div class="ov-p">${w==='human'?(res?IC('people')+'구조 요청 성공 <em>'+res+'명</em>':IC('vial')+'백신 레시피 완성!'):'게임 종료'}</div>
+    ${R.players.slice(0,3).map((t,k)=>`<div class="ov-r r${k}"><img src="img/design-b/av-${t.team==='zombie'?'zombie':'human'}-s.png" alt=""><span class="nm">${esc(t.name)}</span><i></i><span class="sc">정답 <em>${t.correct}</em>개</span></div>`).join('')}<div class="ov-b2">수고했어요!</div>`;
+    const vw=w==='human'&&!res;st.dataset.scene='ov';st.dataset.win=vw?'vaccine':w;$('pic').className='on';$('pic').style.backgroundImage=`url(img/design-b/win-${vw?'vaccine':w}.webp)`;if(vw&&v)pic+=v.done.slice(0,3).map((x,k)=>`<div class="ov-w w${k}">${esc(x)}</div>`).join('');key='ov'}
+  else{delete st.dataset.scene;}
+  if(pic){html='';big0.classList.remove('on');if(key!==picKey){$('board2').innerHTML=pic;picKey=key}$('pic').classList.add('on')}else{$('pic').classList.remove('on');picKey=''}
+  const big=$('big');
+  if(html){if(key!==bigKey){big.innerHTML=html;bigKey=key}big.classList.add('on')}else{big.classList.remove('on');bigKey=''}
+  if(d.status==='night'&&lastSt!=='night')heart();
+  lastSt=d.status;
+}
+setInterval(()=>{if(!D)return;const ms=D.paused?D.left:Math.max(0,endAt-performance.now());const s=Math.ceil(ms/1000);const show=['day','night','role','morning','rescue'].includes(D.status);
+  const mb=document.getElementById('moBtn');if(mb&&D.status==='morning'&&$('pic').classList.contains('on'))mb.innerHTML=`${D.day>=D.cfg.days?'옥상으로':'낮 퀘스트로'} <b>${s}초</b>`;
+  $('pTime').innerHTML=`<b>${show?`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`:'--:--'}</b>`;
+  if(D.status==='night'&&!D.paused){beat++;if(beat%(s<=10?3:5)===0)heart()}},300);
+poll();setInterval(poll,1000);
+</script>
+<script src="fit.js"></script>
+</body>
+</html>

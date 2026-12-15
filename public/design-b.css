@@ -1,0 +1,118 @@
+/* B안 배경과 장식. 게임 상태와 조작은 기존 화면에서 관리합니다. */
+:root {
+  --b-classroom: url(img/design-b/classroom.webp);
+  --b-night: url(img/design-b/night-school.webp);
+  --b-rooftop: url(img/design-b/rooftop.webp);
+  --b-broadcast: url(img/design-b/broadcast.webp);
+}
+.design-student #pTeam .face { background: #04393b url(img/design-b/human.webp) center/contain no-repeat; }
+.design-student .zteam #pTeam .face { background-image: url(img/design-b/zombie.webp); }
+.design-student #stage:not(.hero) #pTeam .face { color: transparent; }
+.design-student .hero #pTeam .face { background: var(--mint); }
+.energy-icon { width: 34px; height: 46px; object-fit: contain; flex: none; }
+
+.design-teacher { background-image: linear-gradient(#ebfff0a8,#ebfff0a8),var(--b-classroom); }
+.design-teacher #login { background-image: linear-gradient(#032d3266,#032d3266),var(--b-broadcast); }
+.design-tv #bg { background-image: var(--b-classroom); }
+.design-tv #st.night #bg { background-image: var(--b-night); }
+.design-tv #st[data-phase="rescue"] #bg { background-image: var(--b-rooftop); }
+[data-room="cls"] { --room-art: url(img/design-b/cls.webp); }
+[data-room="sci"] { --room-art: url(img/design-b/sci.webp); }
+[data-room="lib"] { --room-art: url(img/design-b/lib.webp); }
+[data-room="com"] { --room-art: url(img/design-b/com.webp); }
+[data-room="mus"] { --room-art: url(img/design-b/mus.webp); }
+[data-room="gym"] { --room-art: url(img/design-b/gym.webp); }
+[data-room="nur"] { --room-art: url(img/design-b/nur.webp); }
+[data-room="roof"] { --room-art: url(img/design-b/roof.webp); }
+[data-room]:is(.zone,.tz) {
+  background-image: linear-gradient(#03303375,#03282bef),var(--room-art,linear-gradient(#317d72,#317d72));
+  background-position: center;
+  background-size: cover;
+  color: white;
+  text-shadow: 0 2px 3px #00191b;
+}
+[data-room]:is(.zone,.tz) :is(.bar,.ppl,.zs) { color: #103f38; text-shadow: none; }
+[data-room]:is(.sel,.def) { outline: 4px solid #71f3d4; outline-offset: -4px; }
+[data-room]:is(.zsel,.hit) { outline: 4px solid #ff7676; outline-offset: -4px; }
+[data-room].sab { outline: 5px dashed #b8a6ff; outline-offset: -5px; }
+[data-room="caf"] { --room-art: url(img/design-b/caf.webp); }
+
+/* 퀴즈 결과와 팀 전환 */
+.design-student #fb {
+  inset: 9px;
+  border-radius: 13px;
+  background: linear-gradient(#fffdf1,#f6ecd5);
+}
+.feedback-icon {
+  display: block;
+  width: 98px;
+  height: 98px;
+  flex: none;
+  background: center / contain no-repeat;
+}
+#fb[data-result="correct"] .feedback-icon { background-image: url(img/design-b/correct.webp); }
+#fb[data-result="incorrect"] .feedback-icon { background-image: url(img/design-b/incorrect.webp); }
+.design-student #fb .msg {
+  background: #064a48;
+  color: #fcfff7;
+  padding: 6px 22px;
+  border: 3px solid #72d6ba;
+  border-radius: 10px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.splash-character {
+  display: block;
+  width: 275px;
+  height: 275px;
+  margin-bottom: 16px;
+  background: center bottom / contain no-repeat;
+}
+#splash.z .splash-character { background-image: url(img/design-b/infected.webp); }
+#splash.c .splash-character { background-image: url(img/design-b/cured.webp); }
+
+.design-student .sos-radio-icon { width: 48px; height: 44px; object-fit: contain; vertical-align: middle; }
+
+#connectionStatus {
+  position: absolute;
+  z-index: 42;
+  top: 10px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 18px 6px 8px;
+  background: #04393b;
+  color: #f5fff8;
+  border: 3px solid #75d8ba;
+  border-radius: 14px;
+  box-shadow: 0 4px 0 #184a49;
+  font-size: 25px;
+  pointer-events: none;
+}
+#connectionStatus img { width: 46px; height: 46px; }
+
+.design-tv .tv-badge {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  flex: none;
+}
+.design-tv .tv-team {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 30px;
+}
+.design-tv .tv-team b { font-size: 42px; }
+.design-tv #pCnt { gap: 18px; }
+
+/* 교사·TV 학교 지도: 밤 학교 단면 그림 위에 바리케이드 수를 표시해요 */
+.bmap{container-type:inline-size;position:relative;width:100%;aspect-ratio:1672/941;border-radius:14px;overflow:hidden;background:url(img/design-b/night-map.webp) center/100% 100% no-repeat;box-shadow:0 0 0 3px #04393b}
+.bmap .bz{position:absolute;border-radius:10px;display:flex;align-items:flex-end;justify-content:center;font-family:'Jua',sans-serif}
+.bmap .bz .n{background:rgba(4,40,45,.86);color:#fff;border-radius:10px;padding:1px 8px;margin-bottom:5%;font-size:2.3cqw;white-space:nowrap}
+.bmap .bz .b{position:absolute;right:4%;top:6%;background:#fff8e1;color:#5c3d0a;border-radius:10px;padding:0 6px;font-size:2.3cqw}
+.bmap .bz.hit{box-shadow:0 0 0 4px #ff6b6b,0 0 20px 4px rgba(255,80,80,.7);background:rgba(255,60,60,.18)}
+.bmap .bz.def{box-shadow:0 0 0 4px #fcc419,0 0 20px 4px rgba(252,196,25,.6);background:rgba(255,220,80,.14)}
+

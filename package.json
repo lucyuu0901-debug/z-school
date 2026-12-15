@@ -1,0 +1,8 @@
+{
+  "name": "z-school",
+  "version": "1.0.0",
+  "description": "Z-스쿨: 영어로 살아남기 - 6학년 영어 1~12단원 복습 반 전체 실시간 감염 서바이벌 게임 (교사 관리 사이트 포함)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

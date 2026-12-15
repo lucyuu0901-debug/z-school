@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#04393b">
+<title>Z-스쿨: 영어로 살아남기</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--dark:#04393b;--dark2:#03504b;--mint:#c6f7df;--mint2:#bdfad6;--edge:#43b79b;--cream:#f8f7eb;--red:#f6464a;--teal:#02a598;--ink:#0d1a17;--zg:#7bd36b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#0b2a2a;overflow:hidden;font-family:'Jua',system-ui,sans-serif;color:var(--ink)}
+input{user-select:text;-webkit-user-select:text;font-family:inherit}
+button{font-family:inherit;cursor:pointer;border:0}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1600px;height:900px;flex:none;transform-origin:center center;overflow:hidden;background:#0b2a2a}
+.abs{position:absolute}
+.hidden{display:none!important}
+/* ── 첫 화면 ── */
+#title{position:absolute;inset:0;z-index:50;background:#0b2a2a}
+#title .blur{position:absolute;inset:-40px;background:url(img/v3/title-bg.webp) center/cover;filter:blur(24px) brightness(.7)}
+#title .art{position:absolute;left:0;top:0;height:900px;width:1600px;background:url(img/v3/title-bg.webp) center/100% 100% no-repeat;box-shadow:0 0 60px rgba(0,0,0,.5)}
+#title .hot{position:absolute;background:transparent;border-radius:18px;transition:transform .12s,filter .12s}
+#title .hot:active{transform:scale(.96);background:rgba(255,255,255,.18)}
+#title .tb{position:absolute;left:1010px;width:480px;border:0;background:none;padding:0;cursor:pointer;transition:transform .1s;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+#title .tb img{display:block;width:100%;height:auto}
+#title .tb:hover{transform:scale(1.03)}#title .tb:active{transform:scale(.97)}
+#title .ver{position:absolute;right:14px;bottom:10px;color:#fff;opacity:.6;font-size:18px}
+/* ── 교실 장면 ── */
+#scene{position:absolute;inset:0;background:url(img/scene.webp) center/100% 100%;transition:filter .8s}
+#tint{position:absolute;inset:0;pointer-events:none;transition:background .8s}
+.night #scene{filter:brightness(.38) saturate(.7) hue-rotate(10deg)}
+.night #tint{background:radial-gradient(ellipse at 50% 55%,rgba(10,20,60,0) 30%,rgba(5,10,40,.55) 100%)}
+.moon #tint{background:radial-gradient(ellipse at 50% 50%,rgba(120,0,0,.0) 25%,rgba(150,0,10,.55) 100%)}
+.zteam #scene{filter:hue-rotate(-25deg) saturate(1.25)}
+.zteam #tint{background:rgba(70,190,60,.22)}
+.zteam.night #scene{filter:brightness(.42) hue-rotate(-30deg) saturate(1.2)}
+.hero #tint{background:radial-gradient(ellipse at 50% 50%,rgba(255,220,80,0) 40%,rgba(255,200,40,.35) 100%)}
+/* 위쪽 알약 */
+.pill{position:absolute;height:96px;top:40px;display:flex;align-items:center;gap:14px;padding:0 26px;color:#fff;font-size:38px;
+  background:linear-gradient(#06484a,#033033);clip-path:polygon(22px 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,22px 100%,0 50%);}
+.pill::before{content:'';position:absolute;inset:5px;clip-path:inherit;border:0;background:transparent;box-shadow:inset 0 0 0 3px #5fd3b6;clip-path:polygon(19px 0,calc(100% - 19px) 0,100% 50%,calc(100% - 19px) 100%,19px 100%,0 50%)}
+#pTeam{left:228px;width:352px}
+#pTeam .face{width:84px;height:84px;margin-left:-14px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:58px;box-shadow:0 0 0 4px #5fd3b6;flex:none}
+#pRight{left:1018px;width:382px;justify-content:center;font-size:34px}
+#pRight b{color:var(--red);font-size:44px;font-family:'Nunito',sans-serif;font-weight:900}
+#pRight .it{display:flex;align-items:center;gap:4px}
+#pRight .it b{color:#fff;font-size:36px}
+#timer{position:absolute;left:748px;top:56px;width:196px;height:68px;display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-weight:900;font-size:58px;color:var(--ink);letter-spacing:1px}
+#timer.low{color:var(--red);animation:pulse .6s infinite alternate}
+@keyframes pulse{to{transform:scale(1.08)}}
+#board{position:absolute;left:470px;top:146px;width:654px;height:46px;display:flex;align-items:center;justify-content:center;color:#f4f8e8;font-size:30px;letter-spacing:1px;text-shadow:0 0 6px rgba(255,255,255,.25);white-space:nowrap;overflow:hidden}
+#board .vac{font-family:'Nunito',sans-serif;font-weight:900;letter-spacing:6px;margin-left:12px;color:#ffe680}
+/* 가운데 판 */
+#panel{position:absolute;left:418px;top:232px;width:766px;height:524px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px 22px;overflow:hidden}
+.ptitle{font-size:44px;line-height:1.25;margin:0 0 6px}
+.psub{font-size:27px;color:#2c4a43;line-height:1.4}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;width:100%;margin-top:18px}
+.opt{position:relative;min-height:124px;padding:10px 18px;font-family:'Nunito','Jua',sans-serif;font-weight:900;font-size:48px;line-height:1.1;color:var(--ink);
+  background:linear-gradient(#cffde2,#b6f6d0);clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px);
+  box-shadow:inset 0 -9px 0 #3fae92,inset 0 4px 0 rgba(255,255,255,.7);transition:transform .08s;word-break:keep-all}
+.opt:active{transform:translateY(3px)}
+.opt.small{font-size:34px}.opt.tiny{font-size:26px}
+.opt.right{background:linear-gradient(#ffe36e,#ffcf3a);box-shadow:inset 0 -9px 0 #d9a514}
+.opt.wrong{background:linear-gradient(#ffb3b3,#ff8d8d);box-shadow:inset 0 -9px 0 #d65454;opacity:.85}
+.opt:disabled{cursor:default}
+.qtext{font-size:56px;line-height:1.25;white-space:pre-line;word-break:keep-all;max-height:210px;overflow:hidden}
+.qtext.long{font-size:40px}.qtext.vlong{font-size:30px}
+.unitTag{position:absolute;left:24px;top:14px;font-size:20px;color:#3a7d6c;background:#e3f6ec;border-radius:12px;padding:3px 12px}
+.slots{display:flex;gap:8px;justify-content:center;margin:22px 0 14px;flex-wrap:wrap}
+.slot{width:62px;height:72px;border-radius:12px;background:#fff;border:4px solid #8fd8c1;font-family:'Nunito',sans-serif;font-weight:900;font-size:44px;display:flex;align-items:center;justify-content:center;text-transform:uppercase}
+.tiles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:720px}
+.tile{width:72px;height:76px;border-radius:14px;background:linear-gradient(#fffbe9,#f1e6c2);box-shadow:inset 0 -7px 0 #c9b27a,0 3px 0 rgba(0,0,0,.08);font-family:'Nunito',sans-serif;font-weight:900;font-size:44px;color:#2b2416;text-transform:uppercase}
+.tile.used{opacity:.25;pointer-events:none}
+.row{display:flex;gap:14px;justify-content:center;align-items:center}
+.btn{padding:14px 34px;font-size:34px;color:#fff;background:linear-gradient(#ff6b6b,#ee3d43);border-radius:18px;box-shadow:inset 0 -7px 0 #b62a30;min-width:180px}
+.btn.mint{color:var(--ink);background:linear-gradient(#cffde2,#b6f6d0);box-shadow:inset 0 -7px 0 #3fae92}
+.btn.dark{background:linear-gradient(#0a5a5a,#04393b);box-shadow:inset 0 -7px 0 #022322}
+.btn:active{transform:translateY(3px)}
+.btn:disabled{opacity:.45}
+/* 결과 피드백 */
+#fb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(248,247,235,.96);z-index:5;text-align:center;padding:20px}
+#fb .big{font-size:76px;line-height:1}
+#fb .msg{font-size:34px;margin-top:8px}
+#fb .exp{font-size:26px;color:#355;margin-top:10px;max-width:680px;word-break:keep-all}
+#fb .reward{font-size:40px;margin-top:10px}
+#fb .bonus{font-size:30px;color:#d9480f;margin-top:6px}
+/* 밤 지도 */
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin-top:6px}
+.zone{position:relative;height:106px;border-radius:16px;background:linear-gradient(#e9fbf2,#cdf3e1);box-shadow:inset 0 -6px 0 #7fcab3;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:27px;color:var(--ink);padding:4px}
+.zone .ic{font-size:38px;line-height:1}
+.zone .bar{position:absolute;right:8px;top:6px;font-size:20px;background:#fff;border-radius:10px;padding:1px 7px}
+.zone .ppl{position:absolute;left:8px;top:6px;font-size:18px;color:#3a6;background:#fff;border-radius:10px;padding:1px 7px}
+.zone .zs{position:absolute;left:8px;top:6px;font-size:20px;background:#ddffd2;border-radius:10px;padding:1px 7px}
+.zone.sel{background:linear-gradient(#fff4b8,#ffe27a);box-shadow:inset 0 -6px 0 #d1a92c,0 0 0 5px #ff9f1c}
+.zone.zsel{background:linear-gradient(#d8ffcc,#9eef86);box-shadow:inset 0 -6px 0 #4aa63a,0 0 0 5px #2f9e44}
+.zone.sab{outline:5px dashed #7048e8;outline-offset:-5px}
+.zone.locked{background:#d9dedb;box-shadow:inset 0 -6px 0 #aab3ae;color:#6b7672}
+.zone.full{opacity:.55}
+.nightbar{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:27px;flex-wrap:wrap;justify-content:center}
+.step{width:56px;height:56px;border-radius:14px;font-size:34px;background:var(--mint);box-shadow:inset 0 -5px 0 #3fae92}
+.nightbar .cnt{font-family:'Nunito',sans-serif;font-weight:900;font-size:40px;min-width:56px}
+.hint{font-size:24px;color:#6741d9;margin-top:6px;min-height:30px}
+/* 말풍선 · 티커 */
+.bubble{position:absolute;max-width:330px;background:#fff;border-radius:22px;padding:12px 18px;font-size:28px;line-height:1.25;box-shadow:0 6px 0 rgba(0,0,0,.15);opacity:0;transform:scale(.6);transition:all .25s;pointer-events:none;z-index:6}
+.bubble.on{opacity:1;transform:scale(1)}
+#bubL{left:40px;top:188px}#bubL::after{content:'';position:absolute;left:120px;bottom:-16px;border:12px solid transparent;border-top-color:#fff}
+#bubR{right:30px;top:220px;background:#e6ffd9}#bubR::after{content:'';position:absolute;right:120px;bottom:-16px;border:12px solid transparent;border-top-color:#e6ffd9}
+#ticker{position:absolute;left:452px;top:812px;width:696px;height:46px;border-radius:23px;background:rgba(4,57,59,.88);color:#e8fff6;font-size:24px;display:flex;align-items:center;justify-content:center;padding:0 18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#streak{position:absolute;left:60px;top:780px;font-size:32px;color:#fff;background:#e8590c;border-radius:20px;padding:6px 16px;display:none}
+/* 모서리 버튼 */
+.corner{position:absolute;top:10px;right:10px;display:flex;gap:8px;z-index:80}
+.corner button{width:54px;height:54px;border-radius:50%;background:rgba(4,57,59,.75);color:#fff;font-size:26px}
+#notice{position:absolute;left:300px;right:300px;top:198px;margin:auto;text-align:center;font-size:26px;color:#fff;background:#e8590c;border-radius:16px;padding:6px 14px;z-index:7;display:none}
+/* 덮개 */
+.cover{position:absolute;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(3,30,30,.6)}
+.card{position:relative;width:860px;max-height:820px;overflow:auto;background:var(--cream);border-radius:28px;box-shadow:0 0 0 8px #3fb39a,0 0 0 14px #04393b,0 20px 60px rgba(0,0,0,.4);padding:30px 40px;text-align:center}
+.card h2{margin:0 0 10px;font-size:46px}
+.card .x{position:absolute;right:16px;top:12px;width:52px;height:52px;border-radius:50%;background:#e9efe9;font-size:28px}
+.howto{text-align:left;font-size:25px;line-height:1.5;margin:0;padding-left:30px}
+.howto li{margin:4px 0}
+.htabs{display:flex;gap:10px;justify-content:center;margin:4px 0 10px}.htabs button{font:inherit;font-size:22px;font-weight:700;padding:6px 18px;border-radius:12px;border:3px solid #3a2a20;background:#fff3dc;cursor:pointer}.htabs button.on{background:#d9402c;color:#fff}
+.code{display:flex;gap:14px;justify-content:center;margin:12px 0 20px}
+.code input{width:92px;height:110px;border-radius:18px;border:5px solid #8fd8c1;text-align:center;font-family:'Nunito',sans-serif;font-weight:900;font-size:64px;background:#fff;outline:none}
+.code input:focus{border-color:var(--red)}
+.name{width:520px;height:86px;border-radius:18px;border:5px solid #8fd8c1;font-size:42px;text-align:center;outline:none;background:#fff}
+.err{color:var(--red);font-size:26px;min-height:36px;margin:8px 0}
+#splash{position:absolute;inset:0;z-index:65;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:90px;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.3);pointer-events:none;opacity:0;transition:opacity .4s}
+#splash.on{opacity:1}
+#splash small{font-size:40px;margin-top:10px}
+#splash.z{background:radial-gradient(circle,rgba(60,170,50,.85),rgba(20,80,20,.95))}
+#splash.c{background:radial-gradient(circle,rgba(255,255,255,.9),rgba(140,230,200,.95));color:#04393b;text-shadow:none}
+#splash.h{background:radial-gradient(circle,rgba(255,230,120,.92),rgba(230,150,20,.95))}
+.uhh{position:absolute;color:#5fbf4a;font-size:34px;text-shadow:0 2px 0 rgba(0,0,0,.25);opacity:0;animation:uhh 4s infinite;pointer-events:none;font-family:'Nunito',sans-serif;font-weight:900}
+@keyframes uhh{0%{opacity:0;transform:translateY(20px)}20%{opacity:.85}80%{opacity:.6}100%{opacity:0;transform:translateY(-60px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-height:190px;overflow:hidden;margin-top:10px}
+.chip{background:#e3f6ec;border-radius:14px;padding:4px 14px;font-size:24px}
+.chip.me{background:#ffe27a}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;margin-top:14px}
+.res div{background:#e9fbf2;border-radius:16px;padding:10px;font-size:24px}
+.res b{display:block;font-family:'Nunito',sans-serif;font-weight:900;font-size:46px}
+.sos{font-family:'Nunito',sans-serif;font-weight:900;font-size:36px;background:#fff;border-radius:16px;padding:12px 18px;margin:8px 0;border:4px dashed #ff922b;line-height:1.25}
+.sosin{width:100%;height:76px;border-radius:16px;border:5px solid #8fd8c1;font-family:'Nunito',sans-serif;font-weight:800;font-size:32px;padding:0 16px;outline:none;background:#fff}
+.heli{position:absolute;font-size:120px;top:60px;left:-200px;animation:heli 6s linear forwards;z-index:44}
+@keyframes heli{to{left:1700px}}
+.paused{position:absolute;inset:0;z-index:39;background:rgba(0,0,0,.55);color:#fff;font-size:60px;display:flex;align-items:center;justify-content:center}
+</style>
+<link rel="stylesheet" href="design-b.css">
+<link rel="stylesheet" href="layout-b.css">
+</head>
+<body class="design-student">
+<div id="wrap"><div id="stage">
+  <div id="scene"></div><div id="tint"></div>
+  <div id="game" class="hidden">
+    <div class="pill" id="pTeam"><div class="face" id="tFace">🧑</div><span id="tName">사람 팀</span></div>
+    <div id="timer">--:--</div>
+    <div class="pill" id="pRight"></div>
+    <div id="onair">ON AIR</div>
+    <div id="chalk"></div>
+    <div id="nmap"></div>
+    <img id="bmoon" class="hidden" src="img/x/blood-moon.webp" alt="">
+    <div id="board2"></div>
+    <img id="meC" class="char" alt=""><img id="foeC" class="char" alt="">
+    <img id="heliH" class="hidden" src="img/design-b/rescue-helicopter.webp" alt="">
+    <div id="board"></div>
+    <div id="notice"></div>
+    <div id="panel"></div>
+    <div class="bubble" id="bubL"></div><div class="bubble" id="bubR"></div>
+    <div id="streak"></div>
+    <div id="connectionStatus" class="hidden" role="status"><img src="img/design-b/reconnect.webp" alt=""><span id="connectionMessage"></span></div>
+    <div id="ticker">Z-스쿨에 오신 걸 환영해요!</div>
+  </div>
+  <div id="title">
+    <div class="blur"></div>
+    <div class="art">
+      <button class="tb" style="top:420px" onclick="openJoin()" aria-label="게임 입장"><img src="img/v3/b-enter.png" alt="게임 입장"></button>
+      <button class="tb" style="top:562px" onclick="howTo()" aria-label="게임 방법"><img src="img/v3/b-howto.png" alt="게임 방법"></button>
+      <button class="tb" style="top:697px" onclick="location.href='teacher'" aria-label="선생님 모드"><img src="img/v3/b-teacher.png" alt="선생님 모드"></button>
+    </div>
+    <div class="ver">6학년 영어 1~12단원 복습</div>
+  </div>
+  <div id="splash"></div>
+  <div id="cover" class="cover hidden"><div class="card" id="card"></div></div>
+  <div class="corner"><button id="bSnd" onclick="toggleSnd()">🔊</button><button onclick="fullScreen()">⛶</button></div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ME=null, S=null, es=null, Q=null, busy=false, endAt=0, lastTeam=null, lastSeq=-1, lastStatus='', snd=true, spellPick=[], nightMode='hide', flashHint='', place=null, spend=null, sosBusy=false, fbTimer=0, lastNews='', supplyDone='';
+try{snd=localStorage.getItem('zsSnd')!=='0'}catch(e){}
+/* ── 화면 맞추기 ── */
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);$('stage').style.transform=`scale(${s})`}
+addEventListener('resize',fit);fit();
+function fullScreen(){const d=document.documentElement;if(!document.fullscreenElement)(d.requestFullscreen||d.webkitRequestFullscreen||(()=>{})).call(d);else document.exitFullscreen&&document.exitFullscreen()}
+function toggleSnd(){snd=!snd;$('bSnd').textContent=snd?'🔊':'🔇';try{localStorage.setItem('zsSnd',snd?'1':'0')}catch(e){}}
+$('bSnd').textContent=snd?'🔊':'🔇';
+/* ── 소리 (파일 없이 만들어요) ── */
+let ac=null;
+function tone(f,d,type,vol,when){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.value=vol||.15;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+(when||0);o.start(t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.stop(t+d)}catch(e){}}
+const sfx={ok(){tone(660,.12,'triangle');tone(990,.2,'triangle',.15,.1)},no(){tone(180,.3,'sawtooth',.08)},item(){tone(880,.1,'square',.06);tone(1320,.15,'square',.06,.08)},
+  zombie(){tone(120,.6,'sawtooth',.12);tone(90,.8,'sawtooth',.1,.2)},cure(){[523,659,784,1046].forEach((f,i)=>tone(f,.25,'triangle',.12,i*.1))},night(){tone(70,.25,'sine',.3);tone(60,.3,'sine',.3,.3)},tick(){tone(1200,.05,'square',.04)}};
+/* ── 서버 ── */
+async function api(p,b){const r=await fetch('api/'+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({pid:ME&&ME.pid,key:ME&&ME.key},b||{}))});const d=await r.json().catch(()=>({error:'서버 응답 오류'}));if(d.relogin){logout(d.error);throw new Error(d.error)}if(!r.ok&&!d.wait&&!d.again)throw new Error(d.error||'오류');return d}
+function save(){try{localStorage.setItem('zsMe',JSON.stringify(ME))}catch(e){}}
+function logout(msg){try{localStorage.removeItem('zsMe')}catch(e){}ME=null;if(es)es.close();es=null;$('game').classList.add('hidden');$('title').classList.remove('hidden');if(msg)setTimeout(()=>openJoin(msg),300)}
+/* ── 입장 ── */
+function modal(html){$('card').innerHTML=html;$('cover').classList.remove('hidden')}
+function closeModal(){$('cover').classList.add('hidden')}
+function openJoin(msg){
+  const last=(()=>{try{return JSON.parse(localStorage.getItem('zsLast')||'{}')}catch(e){return{}}})();
+  modal(`<button class="x" onclick="closeModal()">✕</button><h2>🏫 Z-스쿨 입장</h2>
+  <div class="psub">선생님 화면의 <b>반 코드 4자리</b>를 넣어요</div>
+  <div class="code">${[0,1,2,3].map(i=>`<input id="c${i}" inputmode="numeric" pattern="[0-9]*" maxlength="1" value="${esc((last.code||'')[i]||'')}">`).join('')}</div>
+  <input class="name" id="nm" maxlength="10" placeholder="이름" value="${esc(last.name||'')}">
+  <div class="err" id="jerr">${esc(msg||'')}</div>
+  <button class="btn" id="jgo" onclick="join()">▶ 입장하기</button>`);
+  for(let i=0;i<4;i++){const el=$('c'+i);el.oninput=()=>{el.value=el.value.replace(/\D/g,'').slice(-1);if(el.value&&i<3)$('c'+(i+1)).focus();else if(el.value&&i===3)$('nm').focus()};
+    el.onkeydown=e=>{if(e.key==='Backspace'&&!el.value&&i>0){$('c'+(i-1)).focus()}};el.onfocus=()=>el.select&&el.select()}
+  $('nm').onkeydown=e=>{if(e.key==='Enter')join()};
+  setTimeout(()=>{const f=[0,1,2,3].find(i=>!$('c'+i).value);(f==null?$('nm'):$('c'+f)).focus()},50);
+}
+async function join(){
+  const code=[0,1,2,3].map(i=>$('c'+i).value).join(''),name=$('nm').value.trim();
+  if(code.length<4){$('jerr').textContent='반 코드 4자리를 모두 넣어요.';return}
+  if(!name){$('jerr').textContent='이름을 써요.';return}
+  $('jgo').disabled=true;
+  try{const r=await fetch('api/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,name,pid:ME&&ME.pid,key:ME&&ME.key})});const d=await r.json();
+    if(!r.ok)throw new Error(d.error);ME=d;save();try{localStorage.setItem('zsLast',JSON.stringify({code,name}))}catch(e){}closeModal();enter();
+  }catch(e){$('jerr').textContent=e.message;$('jgo').disabled=false}
+}
+async function enter(){
+  try{await api('ping')}catch(e){return}
+  $('title').classList.add('hidden');$('game').classList.remove('hidden');
+  if(es)es.close();
+  $('connectionStatus').classList.add('hidden');
+  es=new EventSource(`api/stream?pid=${ME.pid}&key=${ME.key}`);
+  const stream=es;
+  let reconnecting=false, connectionTimer;
+  es.addEventListener('state',e=>{
+    onState(JSON.parse(e.data));
+    if(!reconnecting)return;
+    reconnecting=false;
+    $('connectionMessage').textContent='연결 완료';
+    connectionTimer=setTimeout(()=>{if(es===stream)$('connectionStatus').classList.add('hidden')},2200);
+  });
+  es.addEventListener('kicked',e=>{logout(JSON.parse(e.data).msg)});
+  es.addEventListener('cured',e=>{});
+  es.addEventListener('hero',e=>{splash('h','<img src="img/x/hero-character.webp" style="height:300px" alt=""><br>히어로 변신!','문제를 맞힐 때마다 좀비 1명 치료!')});
+  es.onerror=()=>{
+    clearTimeout(connectionTimer);
+    reconnecting=true;
+    $('connectionMessage').textContent='다시 연결하는 중…';
+    $('connectionStatus').classList.remove('hidden');
+  };
+  try{const d=document.documentElement;if(!document.fullscreenElement&&innerWidth<1400)(d.requestFullscreen||d.webkitRequestFullscreen||(()=>{})).call(d)}catch(e){}
+}
+/* ── 상태 받기 ── */
+function onState(d){
+  const prev=S; S=d;
+  endAt=performance.now()+d.left;
+  const me=d.me;
+  const st=$('stage');
+  st.dataset.phase=d.status;
+  st.classList.toggle('night',d.status==='night');
+  st.classList.toggle('moon',d.status==='night'&&d.moon);
+  st.classList.toggle('zteam',!!(me&&me.team==='zombie'&&!me.traitor));
+  st.classList.toggle('hero',!!(me&&me.hero));
+  /* 편이 바뀌는 순간 */
+  if(me){const t=me.traitor?'traitor':me.team;
+    if(lastTeam&&lastTeam!==t&&d.status!=='lobby'&&d.status!=='role'){
+      if(t==='zombie'){sfx.zombie();splash('z','🧟 감염되었어요!','이제 좀비 팀이에요… Uhhh…');}
+      else if(t==='human'){sfx.cure();splash('c','💉 치료되었어요!','다시 사람 팀이에요!');}
+    }
+    lastTeam=t;
+  }else lastTeam=null;
+  if(d.status==='night'&&lastStatus!=='night'){sfx.night();place=null;spend=null;nightMode='hide';flashHint=''}
+  // 머리 표시
+  renderHeader();
+  const changed=d.seq!==lastSeq||d.status!==lastStatus;
+  lastSeq=d.seq; const ls=lastStatus; lastStatus=d.status;
+  $('notice').style.display='none';$('notice').innerHTML='<img class="xi" src="img/x/announcement.webp" alt="">'+esc(d.notice||'');
+  // 일시정지
+  let pz=document.querySelector('.paused');
+  if(d.paused&&!pz){pz=document.createElement('div');pz.className='paused';pz.innerHTML='<div class="pp">선생님이<br>잠시 멈췄어요</div>';$('stage').appendChild(pz)}
+  if(!d.paused&&pz)pz.remove();
+  // 판 그리기
+  if(d.status==='day'){if(changed||!Q){ if(ls!=='day'){Q=null;busy=false} if(!Q&&!busy)loadQ(); else if(Q) drawQ(); } }
+  else if(d.status==='rescue'&&me&&me.team==='zombie'){if(changed){Q=null;busy=false;loadQ()}}
+  else {Q=null; drawPanel(changed)}
+  // 보급 상자
+  if(d.supply&&supplyDone!==d.supply.id)showSupply(d.supply);
+  if(!d.supply&&document.getElementById('supplyCard')&&!$('cover').classList.contains('hidden'))closeModal();
+  // 티커
+  ticker();
+}
+function renderHeader(){
+  const d=S,me=d.me;
+  setScene();
+  if(!me){$('tFace').textContent='🧑';$('tName').textContent=d.status==='lobby'?'대기실':'관전 중';$('pRight').innerHTML=`<span>👥 ${d.lobby?d.lobby.length:d.total}명</span>`;$('board').innerHTML=d.status==='lobby'?'📢 Z-스쿨 방송실':'';return}
+  const z=me.team==='zombie'&&!me.traitor;
+  $('tFace').textContent='';$('tFace').dataset.k=z?'zombie':me.hero?'hero':me.traitor?'traitor':'human';
+  $('tName').textContent=z?'좀비 팀':me.hero?'히어로':me.traitor?'사람 팀?':'사람 팀';
+  if(z)$('pRight').innerHTML=`<img class="energy-icon" src="img/design-b/energy.webp" alt="">감염 에너지 <b>${me.energy}</b>`;
+  else if(me.traitor)$('pRight').innerHTML=`${I('hammer')}<span>몰래 부수기</span> <b>${me.sab}</b>`;
+  else $('pRight').innerHTML=`<div class="it">${I('barri')}<b>${me.bag.b}</b></div><div class="it"><img class="pic" src="img/design-b/ic-vial.png" alt=""><b>${me.bag.v}</b></div><div class="it">${I('flash')}<b>${me.bag.f}</b></div>`;
+  const sk=$('streak');if(me.streak>=2&&(d.status==='day'||d.status==='rescue')){sk.classList.add('on');sk.innerHTML=`<b>${me.streak}</b>연속 정답!`}else sk.classList.remove('on');
+  const v=d.vac,bd=n=>`<img class="bdg" src="img/design-b/${n}.webp" alt="">`;
+  const ph={lobby:'📢 Z-스쿨 방송실',role:'📢 긴급 방송!',day:`${bd('day')}${d.day}일째 낮 퀘스트`,night:`${bd('night')}${d.day}일째 밤${d.moon?' · 🌕 피의 보름달!':''}`,morning:`${bd('day')}${d.day}일째 아침 방송`,rescue:'🚁 옥상 · 구조 요청!',over:'🏁 게임 끝'}[d.status]||'';
+  let b=ph;
+  if(v&&!['lobby','role'].includes(d.status)&&!z)b+=`<span class="vac">💉${v.cur<v.n?v.letters.map(x=>x||'_').join(''):'완성!'}</span>`;
+  else if(!['lobby','role'].includes(d.status))b+=`<span class="vac" style="color:#b8f5a8">${bd('human')}${d.humans} ${bd('zombie')}${d.zombies}</span>`;
+  $('board').innerHTML=b;
+  if(d.status==='rescue')$('pRight').innerHTML=`<img class="energy-icon" src="img/design-b/energy.webp" alt="">구조 요청 시간`;
+}
+/* 장면: 방송실(대기·역할) · 교실(낮·아침·끝) · 밤 학교 지도 · 옥상(구조) */
+function setScene(){
+  const d=S,me=d.me,st=$('stage');
+  const sc={lobby:'bc',role:'bc',day:'cr',morning:'mo',night:'nt',rescue:'rq',over:d.winner?'ov':'cr'}[d.status]||'cr';
+  st.dataset.win=d.winner==='human'&&d.status==='over'&&!d.rescuedN?'vaccine':(d.winner||'');
+  st.dataset.scene=sc;
+  st.dataset.zero=d.status==='morning'&&d.morning&&!(d.morning.infected||[]).length?'1':'';
+  const z=!!(me&&me.team==='zombie'&&!me.traitor);
+  const meSrc=me&&me.hero?'img/x/hero-character.webp':`img/design-b/${z?'infected':'cured'}.webp`,foeSrc=`img/design-b/${z?'cured':'infected'}.webp`;
+  if($('meC').getAttribute('src')!==meSrc)$('meC').src=meSrc;
+  if($('foeC').getAttribute('src')!==foeSrc)$('foeC').src=foeSrc;
+  $('heliH').classList.toggle('hidden',!(d.status==='rescue'||(d.status==='over'&&d.winner==='human')));
+  if(sc!=='nt')$('nmap').innerHTML='';
+  if(sc!=='nt')$('bmoon').classList.add('hidden');
+  if(sc!=='mo'&&sc!=='ov')$('board2').innerHTML='';
+  if(sc!=='cr'&&sc!=='bc')$('chalk').innerHTML='';
+}
+function ticker(){
+  const d=S,me=d.me;let t='';
+  if(d.status==='lobby')t=`👥 ${d.lobby?d.lobby.length:0}명이 들어와 있어요 · 선생님이 시작하면 게임이 시작돼요`;
+  else if(d.status==='day')t=me&&me.team==='zombie'&&!me.traitor?'🧟 문제를 맞혀 ⚡감염 에너지를 모아요. 밤에 구역을 공격해요!':me&&me.traitor?'🕵️ 사람인 척 문제를 풀어요. 밤에 몰래 바리케이드를 부숴요!':'🧑 문제를 맞혀 🧱 바리케이드 · 💉 백신 조각 · 🔦 손전등을 모아요!';
+  else if(d.status==='night')t=me&&me.team==='zombie'&&!me.traitor?'🧟 공격할 구역을 골라요. 에너지가 바리케이드보다 많으면 감염!':'🧑 숨을 구역을 골라요. 바리케이드가 좀비를 막아 줘요!';
+  else if(d.status==='morning')t=`🧑 사람 ${d.humans}명 · 🧟 좀비 ${d.zombies}명`;
+  else if(d.status==='rescue')t='🚁 옥상에서 영어 SOS 문장을 정확히 보내면 구조 헬기가 와요!';
+  else if(d.status==='over')t='선생님이 다시 시작하면 대기실로 돌아가요.';
+  else if(d.status==='role')t='📢 내 역할을 확인해요. 친구에게 보여 주지 마세요!';
+  else t='Z-스쿨';
+  if(d.stopMsg)t=d.stopMsg;
+  if(d.notice&&!d.stopMsg){$('ticker').innerHTML='<img class="xi" src="img/x/announcement.webp" alt="">'+esc(d.notice);$('ticker').classList.add('nt');return}
+  $('ticker').classList.remove('nt');$('ticker').textContent=t;
+}
+setInterval(()=>{
+  if(!S)return;const ms=S.paused?S.left:Math.max(0,endAt-performance.now());
+  const show=['day','night','role','morning','rescue'].includes(S.status);
+  const s=Math.ceil(ms/1000);$('timer').textContent=show?`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`:'--:--';
+  $('timer').classList.toggle('low',show&&s<=5&&s>0&&!S.paused);
+  const mb=document.getElementById('moBtn');if(mb&&S.status==='morning')mb.innerHTML=`${S.day>=S.days?'옥상으로':'낮 퀘스트로'} <b>${s}초</b>`;
+  const sc=document.getElementById('supLeft');if(sc&&S.supply){const l=Math.max(0,Math.ceil((S.supply.left-(performance.now()-supT))/1000));sc.textContent=l+'초'}
+},200);
+/* ── 판(가운데) ── */
+const P=()=>$('panel');
+const I=(n,c)=>`<img class="pic ${c||''}" src="img/design-b/it-${n}.png" alt="">`;
+function chalk(h){$('chalk').innerHTML=h}
+const ZN={lib:['📚','도서관'],caf:['🍱','급식실'],sci:['🔬','과학실'],cls:['🏫','6학년 교실'],gym:['🏃','체육관'],mus:['🎵','음악실'],nur:['🏥','보건실'],com:['🖥️','컴퓨터실'],roof:['🚪','옥상']};
+const zid=name=>Object.keys(ZN).find(k=>ZN[k][1]===name)||'cls';
+function drawPanel(changed){
+  const d=S,me=d.me;P().className='';
+  if(d.status==='lobby'){
+    chalk(`<div class="c1">🏫 대기실</div><div class="c2"><b>${esc(ME.name)}</b> 학생, 어서 와요!</div><div class="c3">선생님이 <b>게임 시작</b>을 누르면 방송이 시작돼요</div>`);
+    P().innerHTML=`<div class="ptitle">👥 들어온 친구 <span style="color:#e03131">${(d.lobby||[]).length}</span>명</div>
+    <div class="chips">${(d.lobby||[]).map(n=>`<span class="chip ${n===ME.name?'me':''}">${esc(n)}</span>`).join('')}</div>
+    <div class="row" style="margin-top:16px"><button class="btn mint" onclick="howTo()">📖 게임 방법</button><button class="btn dark" onclick="leave()">🚪 나가기</button></div>`;
+    say('L','오늘은 무슨 일이 생길까?');say('R','');
+    return;
+  }
+  if(!me){chalk('<div class="c1">게임이 진행 중이에요</div><div class="c3">다음 게임부터 함께해요.</div>');P().innerHTML='';return}
+  const z=me.team==='zombie'&&!me.traitor;
+  if(d.status==='role'){
+    chalk(`<div class="c2" style="color:#ffd8a8">Z-바이러스가 퍼졌어요!</div><div class="c3">감염된 학생은 영어를 잊고<br>"Uhhh…"만 말하는 좀비가 돼요</div>`);
+    const r=me.traitor?['<img class="rbadge tall" src="img/x/traitor-character.webp" alt="">','배신자!','겉으로는 사람처럼 보여요. 밤마다 몰래 바리케이드를 부숴요. 아무에게도 말하면 안 돼요!']:z?['<img class="rbadge" src="img/design-b/wave-zombie.webp" alt="">','좀비 팀!','문제를 맞혀 ⚡감염 에너지를 모으고, 밤에 구역을 공격해 사람들을 감염시켜요. Uhhh…']:['<img class="rbadge" src="img/design-b/wave-human.webp" alt="">','사람 팀!','문제를 맞혀 보급품을 모으고, 밤에 숨어서 버텨요. 백신 레시피도 함께 완성해요!'];
+    P().innerHTML=`${r[0]}<div class="ptitle">당신은 <span style="color:${z?'#2b8a3e':me.traitor?'#7048e8':'#e8590c'}">${r[1]}</span></div><div class="psub" style="max-width:600px">${r[2]}</div><div class="psub" style="margin-top:8px;color:#c92a2a;font-size:23px">내 역할은 나만 볼 수 있어요. 친구에게 화면을 보여 주지 마세요!</div>`;
+    if(changed)z?sfx.zombie():sfx.item();
+    say('L',z?'Uhhh… 배고파…':me.traitor?'(쉿… 비밀이야)':'정말이야?!');say('R','');
+    return;
+  }
+  if(d.status==='night'){drawNight();return}
+  if(d.status==='morning'){
+    const m=d.morning||{};const n=me.news||{};
+    if(changed&&n.text!==lastNews){lastNews=n.text;if(n.kind==='safe')sfx.ok()}
+    P().innerHTML='';P().className='';
+    const IC=k=>`<img class="mic" src="img/design-b/ic-${k}.png" alt="">`;
+    const ev=[...(m.attacked||[]).map(a=>`${esc(a.zone)} 감염 <em>${a.n}명</em>`),...(m.defended||[]).map(a=>`${esc(a.zone)} 방어 성공`),...(m.sabotaged||[]).map(z=>`${esc(z)} 바리케이드 부서짐`),...(m.empty||[]).map(a=>`${esc(a.zone)} 텅 빔`)];
+    const evIcon=(m.attacked||[]).length?'virus':'shield';
+    const myIcon={infected:'virus',cured:'vial',safe:'shield',traitor:'shield',zombie:'zface'}[n.kind]||'shield';
+    const inf=(m.infected||[]).length;
+    const evs=[...(m.attacked||[]).map(a=>['virus',`${esc(a.zone)} 감염 <em>${a.n}명</em>`]),...(m.defended||[]).map(a=>['shield',`${esc(a.zone)} 방어 성공`]),...(m.sabotaged||[]).map(z=>['hammer',`${esc(z)} 바리케이드 부서짐`]),...(m.empty||[]).map(a=>['shield',`${esc(a.zone)} 텅 빔`])];
+    const evI=k=>k==='hammer'?I('hammer','mic'):k==='shield'?I('shield','mic'):IC(k);
+    $('board2').innerHTML=moHTML(d.day,inf,evs.slice(0,4).map(e=>`<div class="ln">${evI(e[0])}<span>${e[1]}</span></div>`).join('')||'<div class="ln"><span>조용한 밤이었어요</span></div>',
+      `<div class="ln me">${n.kind==='safe'?I('shield','mic'):IC(myIcon)}<span>${esc(n.text||'')}</span></div>`,d.humans,d.zombies,d.day>=d.days);
+    say('L','');say('R','');
+    return;
+  }
+  if(d.status==='rescue'){drawRescue(changed);return}
+  if(d.status==='over'){
+    const r=d.result||{};const win=d.winner;const mine=r.team==='human'&&!r.traitor?'human':'zombie';
+    if(changed){(win&&win===mine)?sfx.cure():sfx.no()}
+    say('L','');say('R','');P().innerHTML='';P().className='';
+    if(!win){chalk(`<div class="c1">🛑 게임이 끝났어요</div><div class="c3">${esc(d.why||'')}</div>`);P().className='card';P().innerHTML=myRes(r,win,mine);return}
+    const pill=win==='human'?(d.rescuedN?`<img class="mic" src="img/design-b/ic-people.png" alt="">구조 요청 성공 <em>${d.rescuedN}명</em>`:`<img class="mic" src="img/design-b/ic-vial.png" alt="">백신 레시피 완성!`):`게임 종료`;
+    $('board2').innerHTML=`<div class="ov-t">${win==='human'?'사람 팀 승리!':'좀비 팀 <span>승리!</span>'}</div>
+    <div class="ov-p">${pill}</div>
+    ${(d.top||[]).map((t,k)=>`<div class="ov-r r${k}"><img src="img/design-b/av-${t.team==='zombie'?'zombie':'human'}-s.png" alt=""><span class="nm ${t.name===ME.name?'me':''}">${esc(t.name)}</span><i></i><span class="sc">정답 <em>${t.correct}</em>개</span></div>`).join('')}
+    <button class="ov-b" onclick="showMyRes()">${win==='human'&&!d.rescuedN?'':'내 결과 보기'}</button>
+    ${win==='human'&&!d.rescuedN&&d.vac?d.vac.done.slice(0,3).map((w,k)=>`<div class="ov-w w${k}">${esc(w)}</div>`).join(''):''}`;
+    window._myRes=myRes(r,win,mine);
+    return;
+  }
+}
+function moHTML(day,inf,evH,meH,hum,zom,last){const IC=k=>`<img class="mic" src="img/design-b/ic-${k}.png" alt="">`;
+  return `<div class="mo-t">${day}일째 아침</div>${inf?`<div class="mo-inf">감염 <b>${inf}명</b></div>`:`<img class="mo-zero" src="img/v3/zero.png" alt="감염 0명">`}
+  <div class="mo-pn"><div class="lst">${evH}</div><div class="cnt">${IC('people')}사람 <b>${hum}</b><i></i>${IC('zface')}좀비 <b>${zom}</b></div></div>
+  <div class="mo-pm">${meH||'<div class="ln"><span>다음 게임부터 함께해요</span></div>'}</div>
+  <div class="mo-b" id="moBtn">${last?'옥상으로':'낮 퀘스트로'}</div>`}
+function myRes(r,win,mine){return r.name?`<div class="ptitle" style="font-size:38px">${win?(win===mine?'🎉 우리 팀이 이겼어요!':'다음엔 꼭 이겨요!'):''}</div>${r.traitor?'<div class="psub">(나는 🕵️ 배신자였어요)</div>':''}
+  <div class="res"><div>맞힌 문제<b>${r.correct}</b></div><div>틀린 문제<b>${r.wrong}</b></div><div>점수<b>${r.score}</b></div></div><div class="psub" style="margin-top:10px;font-size:22px">선생님이 다시 시작하면 대기실로 돌아가요.</div>`:'<div class="psub">다음 게임부터 함께해요.</div>'}
+function showMyRes(){modal(`<button class="x" onclick="closeModal()">✕</button><h2>📋 내 결과</h2>${window._myRes||''}<button class="btn" style="margin-top:16px" onclick="closeModal()">닫기</button>`)}
+function say(side,t){const b=$('bub'+side);if(!t){b.classList.remove('on');return}b.textContent=t;b.classList.add('on')}
+/* ── 낮 문제 ── */
+async function loadQ(){
+  if(busy)return;busy=true;
+  try{const q=await api('q');if(q.wait||q.error){busy=false;P().innerHTML=`<div class="psub">${esc(q.error||'잠시만요…')}</div>`;return}Q=q;spellPick=[];drawQ()}
+  catch(e){P().innerHTML=`<div class="psub">${esc(e.message)}</div>`;setTimeout(()=>{busy=false;if(S&&(S.status==='day'||S.status==='rescue'))loadQ()},1500);return}
+  busy=false;
+}
+function drawQ(){
+  const q=Q;if(!q)return;const me=S.me;P().className='';
+  const z=me&&me.team==='zombie'&&!me.traitor;
+  say('L',z?'Uhhh… 정답… 먹고 싶다…':'영어로 살아남자!');say('R','');
+  const len=q.q.length,cls=len>70?'vlong':len>36?'long':'';
+  const inPanel=S.status!=='day';
+  const qh=`<span class="unitTag">${q.unit}단원${q.type==='spell'?' · 철자':''}</span><div class="qtext ${q.type==='spell'?'':cls}">${esc(q.q)}</div>`;
+  if(!inPanel)chalk(qh);
+  const pre=inPanel?`<div class="qtext ${cls}" style="margin-bottom:8px">${esc(q.q)}</div>`:'';
+  if(q.type==='spell'){
+    P().innerHTML=pre+`<div class="slots">${Array.from({length:q.len},(_,i)=>`<div class="slot">${esc(spellPick[i]!=null?q.tiles[spellPick[i]]:'')}</div>`).join('')}</div>
+    <div class="tiles">${q.tiles.map((t,i)=>`<button class="tile ${spellPick.includes(i)?'used':''}" onclick="tap(${i})">${esc(t)}</button>`).join('')}</div>
+    <div class="row" style="margin-top:14px"><button class="btn mint" onclick="spellPick.pop();drawQ()">⌫ 지우기</button></div>`;
+    return;
+  }
+  const mx=Math.max(...q.options.map(o=>o.length));
+  P().innerHTML=pre+`<div class="opts">${q.options.map((o,i)=>`<button class="opt ${mx>28?'tiny':mx>14?'small':''}" onclick="answer(${i},this)">${esc(o)}</button>`).join('')}</div>`;
+}
+function tap(i){if(!Q||spellPick.includes(i)||spellPick.length>=Q.len)return;sfx.tick();spellPick.push(i);drawQ();if(spellPick.length===Q.len)answer(spellPick.map(k=>Q.tiles[k]).join(''))}
+async function answer(v,el){
+  if(!Q||busy)return;busy=true;const q=Q;
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  let r;try{r=await api('a',q.type==='spell'?{id:q.id,text:v}:{id:q.id,choice:v})}catch(e){busy=false;Q=null;loadQ();return}
+  if(r.wait||r.again){busy=false;Q=null;if(r.again)loadQ();return}
+  if(q.type==='mc'){document.querySelectorAll('.opt').forEach((b,i)=>{if(q.options[i]===r.answer)b.classList.add('right');else if(i===v)b.classList.add('wrong')})}
+  const fb=document.createElement('div');fb.id='fb';fb.dataset.result=r.ok?'correct':'incorrect';
+  if(r.ok){
+    sfx.ok();
+    const me=S.me,z=me&&me.team==='zombie'&&!me.traitor;
+    const it=(r.items||[]).map(x=>({b:I('barri')+'바리케이드 +1',v:`<img class="pic" src="img/design-b/ic-vial.png" alt="">백신 조각 '${esc(r.letter||'')}'`,f:I('flash')+'손전등 +1',star:'<img class="pic" src="img/x/score-star.webp" alt="">+5점',e:`⚡ 감염 에너지 +${r.e||1}`,cure:I('hero')+'좀비 1명 치료!'}[x])).filter(Boolean);
+    if(me&&me.traitor)it.splice(0,it.length,I('traitor')+'(사람인 척 성공)');
+    fb.innerHTML=`<div class="msg">${z?'정답! Uhhh…':'정답!'}</div><div class="reward">${it.join(' · ')}</div>${r.complete?`<div class="bonus">💉 백신 '${esc(r.complete)}' 완성! 좀비 1명 치료!</div>`:''}${r.bonus?`<div class="bonus">${esc(r.bonus)}</div>`:''}${r.text?`<div class="bonus">${esc(r.text)}</div>`:''}`;
+    if(it.length)setTimeout(sfx.item,150);
+    say(z?'R':'L',z?'Uhhh! 에너지다!':pick(['좋았어!','이 정도쯤이야!','영어 천재!']));
+  }else{
+    sfx.no();
+    fb.innerHTML=`<div class="msg">정답: <b style="font-family:Nunito,sans-serif">${esc(r.answer)}</b></div><div class="exp">${esc(r.explain||'')}</div>`;
+    say('L','아깝다…');
+  }
+  P().appendChild(fb);
+  clearTimeout(fbTimer);
+  fbTimer=setTimeout(()=>{busy=false;Q=null;if(S&&(S.status==='day'||(S.status==='rescue'&&S.me&&S.me.team==='zombie')))loadQ();else drawPanel(true)},r.ok?1100:2600);
+}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+/* ── 보급 상자 ── */
+let supT=0;
+function showSupply(sp){
+  supplyDone=sp.id;supT=performance.now();sfx.item();
+  modal(`<h2>${I('box','big')} 보급 상자 투하!</h2><div class="psub">먼저 맞힌 3명이 희귀 아이템을 받아요! <b id="supLeft" style="color:#e03131"></b></div>
+  <div class="qtext" style="margin:12px 0;font-size:36px" id="supplyCard">${esc(sp.q)}</div>
+  <div class="opts">${sp.options.map((o,i)=>`<button class="opt small" onclick="supAns(${i},this)">${esc(o)}</button>`).join('')}</div><div class="err" id="supMsg"></div>`);
+}
+async function supAns(i,el){
+  document.querySelectorAll('#card .opt').forEach(b=>b.disabled=true);
+  try{const r=await api('supply',{id:supplyDone,choice:i});
+    if(r.ok&&r.prize){sfx.cure();$('supMsg').style.color='#2b8a3e';$('supMsg').textContent='🎁 '+r.prize}
+    else if(r.ok){$('supMsg').textContent='정답! 하지만 친구들이 먼저 열었어요.'}
+    else{sfx.no();$('supMsg').textContent='❌ 정답: '+r.answer}
+  }catch(e){$('supMsg').textContent=e.message}
+  setTimeout(closeModal,1800);
+}
+/* ── 밤 ── */
+const ZG={cls:[20,22.5,40,42.5],sci:[40.8,22.5,59.7,42.5],roof:[60.6,22.5,81,42.5],lib:[20,44,40,62.5],com:[40.8,44,59.7,62.5],mus:[60.6,44,82,62.5],gym:[18.5,64,40,84.5],nur:[40.8,64,59.7,84.5],caf:[60.6,64,82,84.5]};
+function drawNight(){
+  const d=S,me=d.me,map=d.map||[];const z=me.team==='zombie'&&!me.traitor;
+  P().className='bar';
+  if(place==null)place=me.bag?me.bag.b+(me.place||0):0;
+  if(spend==null)spend=me.energy;
+  spend=Math.min(spend,me.energy);
+  let head,bar='';
+  if(z){head=d.moon?'🌕 피의 보름달! 공격력 2배! 공격할 곳을 골라요':'🧟 공격할 구역(교실)을 눌러요';
+    bar=`<img class="energy-icon" src="img/design-b/energy.webp" alt="">쓸 에너지 <button class="step" onclick="adj(-1)">−</button><span class="cnt">${spend}</span><button class="step" onclick="adj(1)">＋</button> / ${me.energy}<span class="hint">${me.target?`✔ ${ZN[me.target][1]} 공격 준비! (바꿀 수 있어요)`:'에너지가 바리케이드보다 많아야 감염!'}</span>`;}
+  else if(me.traitor){head=nightMode==='hide'?'먼저 숨는 척할 교실을 눌러요':'몰래 바리케이드를 부술 교실을 눌러요';
+    bar=`<button class="btn ${nightMode==='hide'?'':'mint'}" onclick="nightMode='hide';drawNight()">🙈 숨는 곳 ${me.zone?ZN[me.zone][1]:''}</button><button class="btn ${nightMode==='sab'?'':'mint'}" onclick="nightMode='sab';drawNight()">${I('hammer')} 부술 곳 ${me.sabZone?ZN[me.sabZone][1]:''}</button>`;}
+  else{head=me.zone?`✔ ${ZN[me.zone][1]}에 숨었어요 (다른 곳을 누르면 바뀌어요)`:'🙈 숨을 교실을 눌러요';
+    const tot=me.bag.b+(me.place||0);
+    bar=`${I('barri')} 바리케이드 <button class="step" onclick="adj(-1)">−</button><span class="cnt">${Math.min(place,tot)}</span><button class="step" onclick="adj(1)">＋</button> / ${tot}
+    <button class="btn dark" onclick="useFlash()" ${me.bag.f>0?'':'disabled'}>${I('flash')} 손전등 ${me.bag.f}</button><span class="hint">${esc(me.flash||flashHint||(me.shield?'오늘 밤은 보호막이 지켜 줘요!':''))}</span>`;}
+  P().innerHTML=bar;
+  $('board').innerHTML=`<img class="bdg" src="img/x/${d.moon?'full-moon':'night-crescent'}.webp" alt="">${esc(head)}`;
+  $('bmoon').classList.toggle('hidden',!d.moon);
+  $('nmap').innerHTML=map.map(o=>{const g=ZG[o.id];if(!g)return'';const [ic,nm]=ZN[o.id];
+    const pos=`left:${g[0]}%;top:${g[1]}%;width:${g[2]-g[0]}%;height:${g[3]-g[1]}%`;
+    if(o.id==='roof')return `<div class="room locked" style="${pos}"><span class="rname">🚁 옥상</span><span class="rlock">${d.day>=d.days?'구조 헬기 대기 중':d.days+'일째 구조'}</span></div>`;
+    const full=!z&&o.cap&&o.people>=o.cap&&me.zone!==o.id;
+    const sel=z?(me.target===o.id?'zsel':''):(me.traitor&&nightMode==='sab'?(me.sabZone===o.id?'zsel':''):(me.zone===o.id?'sel':''));
+    const stamp=sel==='sel'?['hid','여기 숨음']:sel==='zsel'?['attack',z?'공격!':'부수기']:null;
+    return `<button class="room ${sel} ${me.traitor&&me.sabZone===o.id?'sab':''} ${full?'full':''}" style="${pos}" onclick="pickZone('${o.id}')"><span class="rbar">${I('barri')}${o.bar}</span>${z?(o.zs?`<span class="rppl z"><img src="img/x/targeting-zombies.webp" alt="">${o.zs}</span>`:''):`<span class="rppl"><img src="img/x/hidden-count.webp" alt="">${o.people}/${o.cap}</span>`}${stamp?`<span class="xst ${stamp[0]}">${stamp[1]}</span>`:''}${full?'<span class="xst full">자리 꽉 참</span>':''}<span class="rname">${ic} ${nm}</span></button>`}).join('');
+  say('L','');say('R','');
+}
+function adj(n){const me=S.me;if(me.team==='zombie'&&!me.traitor){spend=Math.max(0,Math.min(me.energy,spend+n));if(me.target)api('attack',{zone:me.target,spend}).catch(()=>{})}
+  else{const tot=me.bag.b+(me.place||0);place=Math.max(0,Math.min(tot,place+n));if(me.zone)api('hide',{zone:me.zone,place}).catch(e=>flash(e.message))}
+  drawNight()}
+async function pickZone(z){
+  const me=S.me;sfx.tick();
+  try{
+    if(me.team==='zombie'&&!me.traitor)await api('attack',{zone:z,spend});
+    else if(me.traitor){if(nightMode==='hide'){await api('hide',{zone:z,sab:me.sabZone});nightMode='sab'}else await api('hide',{zone:me.zone||z,sab:z})}
+    else await api('hide',{zone:z,place});
+  }catch(e){flash(e.message)}
+}
+function flash(t){flashHint='⚠️ '+t;if(S.status==='night')drawNight();setTimeout(()=>{flashHint='';},2500)}
+async function useFlash(){try{const r=await api('flash');flashHint=r.hint;sfx.item();drawNight()}catch(e){flash(e.message)}}
+/* ── 구조 요청 ── */
+function drawRescue(changed){
+  const d=S,me=d.me,r=d.rescue||{};P().className='';
+  if(me.team!=='human'||me.traitor){P().innerHTML=`<img class="rescue-art" src="img/design-b/rescue-helicopter.webp" alt=""><div class="ptitle">구조 헬기가 오고 있어요…</div><div class="psub">사람들이 옥상에서 SOS를 보내는 중! (${r.ok}/${r.need})</div>`;say('R','Uhhh… 헬기를 막아라…');return}
+  if(me.rescued){P().innerHTML=`<img class="rescue-art" src="img/design-b/sos-radio.webp" alt=""><div class="ptitle">구조 요청 성공!</div><div class="psub">친구들을 기다려요… (${r.ok}/${r.need})</div>`;say('L','여기예요! 여기!');return}
+  if(!changed&&document.getElementById('sosIn')){$('sosCnt').textContent=`${r.ok}/${r.need}`;return}
+  P().innerHTML=`<div class="sosrow"><img class="sosbig" src="img/design-b/sos-radio.webp" alt=""><div><div class="psub">🚪 옥상 도착! 문장을 <b>정확히</b> 입력해 헬기를 불러요</div>
+  <div class="sos">${esc(r.sentence)}</div><div class="psub" style="font-size:24px">${esc(r.ko)}</div></div></div>
+  <input id="sosIn" class="sosin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="여기에 영어로 써요">
+  <div class="row" style="margin-top:12px"><button class="btn" onclick="sendSos()">📡 SOS 보내기</button><span class="psub">성공 <b id="sosCnt">${r.ok}/${r.need}</b></span></div><div class="err" id="sosErr"></div>`;
+  $('sosIn').onkeydown=e=>{if(e.key==='Enter')sendSos()};
+  say('L','Help! Help!');
+}
+async function sendSos(){
+  if(sosBusy)return;sosBusy=true;
+  try{const r=await api('sos',{text:$('sosIn').value});
+    if(r.ok){sfx.cure();drawPanel(true)}else{sfx.no();const w=S.rescue.sentence.split(' ');$('sosErr').textContent=r.diff>=0?`🔍 ${r.diff+1}번째 낱말 "${w[r.diff]||''}"를 다시 확인해요!`:'다시 확인해요!'}
+  }catch(e){$('sosErr').textContent=e.message}
+  sosBusy=false;
+}
+function heli(){const h=$('heliH');h.classList.remove('fly');void h.offsetWidth;h.classList.add('fly')}
+/* ── 기타 ── */
+function splash(k,a,b){const s=$('splash');s.className='on '+k;s.innerHTML=`${k==='z'||k==='c'?'<span class="splash-character" aria-hidden="true"></span>':''}<div>${a}</div><small>${b}</small>`;setTimeout(()=>s.className='',2600)}
+async function leave(){try{await api('leave')}catch(e){}logout()}
+function howTo(pg){
+  pg=pg||1;
+  const tabs=`<div class="htabs"><button class="${pg===1?'on':''}" onclick="howTo(1)">① 기본 규칙</button><button class="${pg===2?'on':''}" onclick="howTo(2)">② 아이템 사용법</button></div>`;
+  const body=pg===1?`<ol class="howto">
+   <li>📢 시작하면 무작위로 몇 명이 <b>🧟 좀비</b>가 돼요. 내 역할은 <b>나만</b> 볼 수 있어요.</li>
+   <li>☀️ <b>낮</b>: 영어 문제를 풀어요. 사람은 🧱 바리케이드 · 💉 백신 조각 · 🔦 손전등을, 좀비는 ⚡ 감염 에너지를 모아요. 3연속 정답이면 보너스!</li>
+   <li>🌙 <b>밤</b>: 사람은 숨을 구역을 고르고 바리케이드를 설치해요. 좀비는 공격할 <b>구역</b>을 골라요. 공격 에너지가 바리케이드보다 많으면 그 구역 사람 중 누군가 감염! 공격받지 않은 교실의 바리케이드는 돌려받아요.</li>
+   <li>💉 사람들이 모은 백신 조각으로 <b>영어 단어</b>가 완성될 때마다 좀비 1명이 치료돼요.</li>
+   <li>🦸 사람이 3명만 남으면 <b>히어로</b>! 문제를 맞힐 때마다 좀비를 치료해요.</li>
+   <li>🚁 마지막 날 밤을 버티면 옥상에서 <b>영어 SOS 문장</b>을 정확히 보내 구조돼요.</li>
+   <li>🏆 사람 팀: 끝까지 살아남아 구조 성공 또는 백신 완성 · 좀비 팀: 모두 감염시키기</li>
+   <li>아무도 탈락하지 않아요. 좀비가 돼도 끝까지 영어 문제를 풀어요!</li>
+  </ol>`:`<ol class="howto">
+   <li>🧱 <b>바리케이드</b>: 낮에 문제를 맞혀 모아요(3연속 정답 보너스 +1). 밤에 숨을 교실을 누르고 <b>− / ＋</b>로 쌓을 개수를 정해요. 같은 교실 친구들 바리케이드는 합쳐져요.</li>
+   <li>🛡 아침에 공격 에너지가 바리케이드 합계보다 <b>크지 않으면 안전</b>! 공격받지 않은 교실의 바리케이드는 <b>돌려받아요.</b> 공격받은 교실은 없어져요.</li>
+   <li>🔦 <b>손전등</b>: 밤에 버튼을 누르면 좀비가 가장 많이 노리는 교실을 알려 줘요. 그 교실은 피하거나 바리케이드를 더 쌓아요. (좀비가 아직 안 골랐으면 손전등은 그대로)</li>
+   <li>💉 <b>백신 조각</b>: 맞히면 가끔 나와요. 조각 1개 = 백신 단어의 알파벳 1글자. 반 전체가 함께 채워요.</li>
+   <li>💊 단어 1개 완성 → <b>좀비 1명 치료</b> · 단어 3개 모두 완성 → <b>모든 좀비 치료, 사람 팀 승리!</b></li>
+   <li>🌕 피의 보름달 밤엔 좀비 공격 2배 · 🕵️ 배신자는 몰래 바리케이드를 부숴요 · 📦 보급 상자는 먼저 맞힌 3명에게 희귀 아이템!</li>
+  </ol>`;
+  modal(`<button class="x" onclick="closeModal()">✕</button><h2>📖 게임 방법</h2>${tabs}${body}<button class="btn" style="margin-top:14px" onclick="closeModal()">알겠어요!</button>`);
+}
+/* 좀비 화면 "Uhhh…" 장식 */
+(function(){for(let i=0;i<5;i++){const u=document.createElement('div');u.className='uhh';u.textContent=['Uhhh…','Uhhh','Braaain…','Uhh…','Grrr…'][i];u.style.left=[16,1270,16,1440,1300][i]+'px';u.style.top=[262,600,880,720,430][i]+'px';u.style.animationDelay=i*0.8+'s';u.dataset.z=1;$('game').appendChild(u)}})();
+const uhhStyle=document.createElement('style');uhhStyle.textContent='.uhh{display:none}.zteam .uhh{display:block}';document.head.appendChild(uhhStyle);
+/* 다시 들어오기 */
+try{ME=JSON.parse(localStorage.getItem('zsMe')||'null')}catch(e){ME=null}
+if(ME&&ME.pid)enter();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ME&&(!es||es.readyState===2))enter()});
+</script>
+<script src="fit.js"></script>
+</body>
+</html>

@@ -1,0 +1,3862 @@
+{
+"units": {
+"1": [
+"What Grade Are You In?",
+"학년·학교 장소"
+],
+"2": [
+"What Do You Want to Be?",
+"장래 희망"
+],
+"3": [
+"When Is the Field Trip?",
+"날짜·행사"
+],
+"4": [
+"He Has Short Curly Hair",
+"외모·옷차림"
+],
+"5": [
+"How Often Do You Exercise?",
+"빈도·생활 습관"
+],
+"6": [
+"I'm Going to Go on a Trip",
+"계획 말하기"
+],
+"7": [
+"What Season Do You Like?",
+"계절과 이유"
+],
+"8": [
+"I'm Faster Than You",
+"비교하기"
+],
+"9": [
+"How Can I Get to the Museum?",
+"교통수단·길 안내"
+],
+"10": [
+"I'd Like to Have the Fruit Salad",
+"음식 주문과 맛"
+],
+"11": [
+"Do You Know About Songpyeon?",
+"전통문화·권유"
+],
+"12": [
+"We Should Save the World",
+"환경·해야 할 일"
+]
+},
+"questions": [
+{
+"id": "b0",
+"unit": 1,
+"lv": 1,
+"q": "\"grade\"의 뜻은?",
+"options": [
+"학년",
+"교실",
+"과목",
+"선생님"
+],
+"answer": 0,
+"explain": "grade = 학년. What grade are you in? = 몇 학년이니?"
+},
+{
+"id": "b1",
+"unit": 1,
+"lv": 1,
+"q": "\"sixth\"의 뜻은?",
+"options": [
+"여섯 번째",
+"여섯",
+"육십",
+"열여섯"
+],
+"answer": 0,
+"explain": "sixth = 여섯 번째. the sixth grade = 6학년"
+},
+{
+"id": "b2",
+"unit": 1,
+"lv": 1,
+"q": "\"음악실\"을 영어로 하면?",
+"options": [
+"music room",
+"art room",
+"science room",
+"computer room"
+],
+"answer": 0,
+"explain": "음악실 = music room"
+},
+{
+"id": "b3",
+"unit": 1,
+"lv": 1,
+"q": "\"floor\"의 뜻은?",
+"options": [
+"층",
+"문",
+"방",
+"벽"
+],
+"answer": 0,
+"explain": "floor = 층. the second floor = 2층"
+},
+{
+"id": "b4",
+"unit": 1,
+"lv": 1,
+"q": "\"nurse's office\"의 뜻은?",
+"options": [
+"보건실",
+"교무실",
+"도서관",
+"급식실"
+],
+"answer": 0,
+"explain": "nurse's office = 보건실"
+},
+{
+"id": "b5",
+"unit": 1,
+"lv": 1,
+"q": "\"third\"의 뜻은?",
+"options": [
+"세 번째",
+"셋",
+"서른",
+"열셋"
+],
+"answer": 0,
+"explain": "third = 세 번째. the third floor = 3층"
+},
+{
+"id": "b6",
+"unit": 1,
+"lv": 2,
+"q": "A: What grade are you in?\nB: ___",
+"options": [
+"I'm in the sixth grade.",
+"I'm twelve years old.",
+"It's on the second floor.",
+"I'm good at soccer."
+],
+"answer": 0,
+"explain": "몇 학년인지 물으면 I'm in the ~ grade.로 대답해요."
+},
+{
+"id": "b7",
+"unit": 1,
+"lv": 2,
+"q": "I'm in the ___ grade.",
+"options": [
+"fifth",
+"five",
+"fives",
+"a five"
+],
+"answer": 0,
+"explain": "학년은 fifth처럼 '~번째'를 나타내는 말을 써요."
+},
+{
+"id": "b8",
+"unit": 1,
+"lv": 2,
+"q": "A: Where's the art room?\nB: ___",
+"options": [
+"It's on the third floor.",
+"I'm in the third grade.",
+"It's three o'clock.",
+"Yes, it is."
+],
+"answer": 0,
+"explain": "어디 있는지 물으면 It's on the ~ floor.로 대답해요."
+},
+{
+"id": "b9",
+"unit": 1,
+"lv": 2,
+"q": "It's ___ the second floor.",
+"options": [
+"on",
+"in",
+"at",
+"to"
+],
+"answer": 0,
+"explain": "층을 말할 때는 on the ~ floor를 써요."
+},
+{
+"id": "b10",
+"unit": 1,
+"lv": 2,
+"q": "\"과학실이 어디에 있니?\"를 영어로 하면?",
+"options": [
+"Where's the science room?",
+"What's the science room?",
+"When is the science room?",
+"Who is the science room?"
+],
+"answer": 0,
+"explain": "어디에 = Where"
+},
+{
+"id": "b11",
+"unit": 1,
+"lv": 2,
+"q": "___ grade are you in?",
+"options": [
+"What",
+"Where",
+"How",
+"Who"
+],
+"answer": 0,
+"explain": "What grade are you in? = 몇 학년이니?"
+},
+{
+"id": "b12",
+"unit": 1,
+"lv": 3,
+"q": "A: Hi, I'm Mina. I'm new here.\nB: ___ I'm Junho.",
+"options": [
+"Nice to meet you.",
+"Thank you.",
+"I'm sorry.",
+"Good night."
+],
+"answer": 0,
+"explain": "처음 만나면 Nice to meet you.라고 인사해요."
+},
+{
+"id": "b13",
+"unit": 1,
+"lv": 3,
+"q": "A: What grade are you in?\nB: I'm in the sixth grade.\nA: Me, ___!",
+"options": [
+"too",
+"two",
+"to",
+"not"
+],
+"answer": 0,
+"explain": "나도 그래! = Me, too!"
+},
+{
+"id": "b14",
+"unit": 1,
+"lv": 3,
+"q": "Tom: My classroom is on the fourth floor.\n\nTom의 교실은 몇 층에 있나요?",
+"options": [
+"4층",
+"2층",
+"3층",
+"5층"
+],
+"answer": 0,
+"explain": "the fourth floor = 4층"
+},
+{
+"id": "b15",
+"unit": 1,
+"lv": 3,
+"q": "바르게 쓴 문장은?",
+"options": [
+"I'm in the sixth grade.",
+"I'm in sixth the grade.",
+"I in the sixth grade.",
+"I'm the in sixth grade."
+],
+"answer": 0,
+"explain": "I'm in the + 학년 + grade."
+},
+{
+"id": "b16",
+"unit": 1,
+"lv": 3,
+"q": "A: My favorite place is the library.\n\n이 친구가 가장 좋아하는 곳은?",
+"options": [
+"도서관",
+"음악실",
+"체육관",
+"미술실"
+],
+"answer": 0,
+"explain": "library = 도서관"
+},
+{
+"id": "b17",
+"unit": 2,
+"lv": 1,
+"q": "\"pilot\"의 뜻은?",
+"options": [
+"비행기 조종사",
+"경찰관",
+"요리사",
+"의사"
+],
+"answer": 0,
+"explain": "pilot = 비행기 조종사"
+},
+{
+"id": "b18",
+"unit": 2,
+"lv": 1,
+"q": "\"제빵사\"를 영어로 하면?",
+"options": [
+"baker",
+"writer",
+"painter",
+"singer"
+],
+"answer": 0,
+"explain": "제빵사 = baker"
+},
+{
+"id": "b19",
+"unit": 2,
+"lv": 1,
+"q": "\"scientist\"의 뜻은?",
+"options": [
+"과학자",
+"작가",
+"화가",
+"가수"
+],
+"answer": 0,
+"explain": "scientist = 과학자"
+},
+{
+"id": "b20",
+"unit": 2,
+"lv": 1,
+"q": "\"writer\"의 뜻은?",
+"options": [
+"작가",
+"배우",
+"선생님",
+"농부"
+],
+"answer": 0,
+"explain": "writer = 작가"
+},
+{
+"id": "b21",
+"unit": 2,
+"lv": 1,
+"q": "\"actor\"의 뜻은?",
+"options": [
+"배우",
+"기자",
+"가수",
+"운동선수"
+],
+"answer": 0,
+"explain": "actor = 배우"
+},
+{
+"id": "b22",
+"unit": 2,
+"lv": 1,
+"q": "\"be good at\"의 뜻은?",
+"options": [
+"~을 잘하다",
+"~을 좋아하다",
+"~이 되고 싶다",
+"~을 싫어하다"
+],
+"answer": 0,
+"explain": "be good at ~ = ~을 잘하다"
+},
+{
+"id": "b23",
+"unit": 2,
+"lv": 2,
+"q": "A: What do you want to be?\nB: ___",
+"options": [
+"I want to be a pilot.",
+"I'm in the sixth grade.",
+"I like spring.",
+"It's on Friday."
+],
+"answer": 0,
+"explain": "꿈을 물으면 I want to be a(n) ~.로 대답해요."
+},
+{
+"id": "b24",
+"unit": 2,
+"lv": 2,
+"q": "I want to be ___ actor.",
+"options": [
+"an",
+"a",
+"the",
+"two"
+],
+"answer": 0,
+"explain": "모음 소리로 시작하는 actor 앞에는 an을 써요."
+},
+{
+"id": "b25",
+"unit": 2,
+"lv": 2,
+"q": "I want to be ___ baker.",
+"options": [
+"a",
+"an",
+"the",
+"is"
+],
+"answer": 0,
+"explain": "baker 앞에는 a를 써요."
+},
+{
+"id": "b26",
+"unit": 2,
+"lv": 2,
+"q": "I'm good ___ drawing pictures.",
+"options": [
+"at",
+"in",
+"on",
+"to"
+],
+"answer": 0,
+"explain": "be good at ~ = ~을 잘하다"
+},
+{
+"id": "b27",
+"unit": 2,
+"lv": 2,
+"q": "\"나는 요리를 잘해.\"를 영어로 하면?",
+"options": [
+"I'm good at cooking.",
+"I want to cooking.",
+"I'm cooking good.",
+"I good at cooking."
+],
+"answer": 0,
+"explain": "I'm good at + ~ing."
+},
+{
+"id": "b28",
+"unit": 2,
+"lv": 2,
+"q": "___ do you want to be?",
+"options": [
+"What",
+"Where",
+"When",
+"How"
+],
+"answer": 0,
+"explain": "What do you want to be? = 너는 무엇이 되고 싶니?"
+},
+{
+"id": "b29",
+"unit": 2,
+"lv": 3,
+"q": "A: What do you want to be?\nB: I want to be a car designer.\nA: Why?\nB: ___",
+"options": [
+"I'm good at drawing cars.",
+"I'm in the fifth grade.",
+"It's on May 5th.",
+"I go there by bus."
+],
+"answer": 0,
+"explain": "자동차 디자이너가 되고 싶은 까닭 = 자동차 그리기를 잘해서"
+},
+{
+"id": "b30",
+"unit": 2,
+"lv": 3,
+"q": "Sora: I like animals. I want to help sick animals.\n\nSora에게 어울리는 직업은?",
+"options": [
+"vet (수의사)",
+"pilot",
+"baker",
+"writer"
+],
+"answer": 0,
+"explain": "아픈 동물을 돕는 사람 = vet(수의사)"
+},
+{
+"id": "b31",
+"unit": 2,
+"lv": 3,
+"q": "Jiho: I'm good at writing stories. I want to be a writer.\n\nJiho가 잘하는 것은?",
+"options": [
+"이야기 쓰기",
+"그림 그리기",
+"노래하기",
+"축구"
+],
+"answer": 0,
+"explain": "writing stories = 이야기 쓰기"
+},
+{
+"id": "b32",
+"unit": 2,
+"lv": 3,
+"q": "바르게 쓴 문장은?",
+"options": [
+"I want to be a singer.",
+"I want be a singer.",
+"I want to a singer.",
+"I want to be singer a."
+],
+"answer": 0,
+"explain": "I want to be a(n) + 직업."
+},
+{
+"id": "b33",
+"unit": 3,
+"lv": 1,
+"q": "\"field trip\"의 뜻은?",
+"options": [
+"현장 체험 학습",
+"운동회",
+"생일",
+"방학"
+],
+"answer": 0,
+"explain": "field trip = 현장 체험 학습"
+},
+{
+"id": "b34",
+"unit": 3,
+"lv": 1,
+"q": "\"sports day\"의 뜻은?",
+"options": [
+"운동회",
+"학예회",
+"현장 체험 학습",
+"졸업식"
+],
+"answer": 0,
+"explain": "sports day = 운동회"
+},
+{
+"id": "b35",
+"unit": 3,
+"lv": 1,
+"q": "\"May\"는 몇 월인가요?",
+"options": [
+"5월",
+"3월",
+"6월",
+"8월"
+],
+"answer": 0,
+"explain": "May = 5월"
+},
+{
+"id": "b36",
+"unit": 3,
+"lv": 1,
+"q": "\"10월\"을 영어로 하면?",
+"options": [
+"October",
+"August",
+"December",
+"April"
+],
+"answer": 0,
+"explain": "10월 = October"
+},
+{
+"id": "b37",
+"unit": 3,
+"lv": 1,
+"q": "\"talent show\"의 뜻은?",
+"options": [
+"장기 자랑",
+"생일 파티",
+"음악 수업",
+"축제"
+],
+"answer": 0,
+"explain": "talent show = 장기 자랑"
+},
+{
+"id": "b38",
+"unit": 3,
+"lv": 1,
+"q": "\"twenty-first\"를 숫자로 하면?",
+"options": [
+"21st",
+"20th",
+"12th",
+"31st"
+],
+"answer": 0,
+"explain": "twenty-first = 21번째 = 21st"
+},
+{
+"id": "b39",
+"unit": 3,
+"lv": 2,
+"q": "A: When is the field trip?\nB: ___",
+"options": [
+"It's on May 15th.",
+"It's on the third floor.",
+"I want to be a pilot.",
+"It's sunny."
+],
+"answer": 0,
+"explain": "언제인지 물으면 It's on + 날짜.로 대답해요."
+},
+{
+"id": "b40",
+"unit": 3,
+"lv": 2,
+"q": "___ is your birthday?",
+"options": [
+"When",
+"Where",
+"What",
+"Who"
+],
+"answer": 0,
+"explain": "언제 = When"
+},
+{
+"id": "b41",
+"unit": 3,
+"lv": 2,
+"q": "It's ___ July 22nd.",
+"options": [
+"on",
+"in",
+"at",
+"to"
+],
+"answer": 0,
+"explain": "날짜 앞에는 on을 써요."
+},
+{
+"id": "b42",
+"unit": 3,
+"lv": 2,
+"q": "\"3월 2일\"을 영어로 하면?",
+"options": [
+"March 2nd",
+"March 2st",
+"May 2nd",
+"March second day"
+],
+"answer": 0,
+"explain": "2번째 = 2nd"
+},
+{
+"id": "b43",
+"unit": 3,
+"lv": 2,
+"q": "\"12월 25일\"을 영어로 하면?",
+"options": [
+"December 25th",
+"December 25nd",
+"October 25th",
+"December 25st"
+],
+"answer": 0,
+"explain": "25번째 = 25th"
+},
+{
+"id": "b44",
+"unit": 3,
+"lv": 2,
+"q": "\"운동회는 언제니?\"를 영어로 하면?",
+"options": [
+"When is sports day?",
+"What is sports day?",
+"Where is sports day?",
+"How is sports day?"
+],
+"answer": 0,
+"explain": "When is ~? = ~은 언제니?"
+},
+{
+"id": "b45",
+"unit": 3,
+"lv": 3,
+"q": "A: When is the talent show?\nB: It's on November 12th.\n\n장기 자랑은 언제인가요?",
+"options": [
+"11월 12일",
+"12월 11일",
+"11월 2일",
+"10월 12일"
+],
+"answer": 0,
+"explain": "November 12th = 11월 12일"
+},
+{
+"id": "b46",
+"unit": 3,
+"lv": 3,
+"q": "A: When is your birthday?\nB: It's on April 3rd. ___ about you?\nA: My birthday is in June.",
+"options": [
+"How",
+"Who",
+"Where",
+"Why"
+],
+"answer": 0,
+"explain": "너는? = How about you? / What about you?"
+},
+{
+"id": "b47",
+"unit": 3,
+"lv": 3,
+"q": "Our school festival is on October 7th. Come and enjoy the talent show!\n\n학교 축제는 언제인가요?",
+"options": [
+"10월 7일",
+"7월 10일",
+"10월 17일",
+"8월 7일"
+],
+"answer": 0,
+"explain": "October 7th = 10월 7일"
+},
+{
+"id": "b48",
+"unit": 3,
+"lv": 3,
+"q": "바르게 쓴 것은?",
+"options": [
+"third",
+"therd",
+"thrid",
+"thirdth"
+],
+"answer": 0,
+"explain": "세 번째 = third (3rd)"
+},
+{
+"id": "b49",
+"unit": 4,
+"lv": 1,
+"q": "\"curly\"의 뜻은?",
+"options": [
+"곱슬곱슬한",
+"곧은",
+"긴",
+"짧은"
+],
+"answer": 0,
+"explain": "curly = 곱슬곱슬한"
+},
+{
+"id": "b50",
+"unit": 4,
+"lv": 1,
+"q": "\"straight\"의 뜻은? (머리 모양)",
+"options": [
+"곧은, 생머리의",
+"곱슬머리의",
+"짧은",
+"갈색의"
+],
+"answer": 0,
+"explain": "straight hair = 생머리"
+},
+{
+"id": "b51",
+"unit": 4,
+"lv": 1,
+"q": "\"glasses\"의 뜻은?",
+"options": [
+"안경",
+"모자",
+"장갑",
+"치마"
+],
+"answer": 0,
+"explain": "glasses = 안경"
+},
+{
+"id": "b52",
+"unit": 4,
+"lv": 1,
+"q": "\"long\"의 반대말은?",
+"options": [
+"short",
+"tall",
+"big",
+"curly"
+],
+"answer": 0,
+"explain": "long(긴) ↔ short(짧은)"
+},
+{
+"id": "b53",
+"unit": 4,
+"lv": 1,
+"q": "\"cap\"의 뜻은?",
+"options": [
+"(챙 달린) 모자",
+"가방",
+"신발",
+"목도리"
+],
+"answer": 0,
+"explain": "cap = 야구 모자처럼 챙이 있는 모자"
+},
+{
+"id": "b54",
+"unit": 4,
+"lv": 1,
+"q": "\"skirt\"의 뜻은?",
+"options": [
+"치마",
+"바지",
+"셔츠",
+"양말"
+],
+"answer": 0,
+"explain": "skirt = 치마"
+},
+{
+"id": "b55",
+"unit": 4,
+"lv": 2,
+"q": "A: What does he look like?\nB: ___",
+"options": [
+"He has short curly hair.",
+"He likes soccer.",
+"He's in the sixth grade.",
+"He's going to swim."
+],
+"answer": 0,
+"explain": "생김새를 물으면 He has ~ hair. 처럼 대답해요."
+},
+{
+"id": "b56",
+"unit": 4,
+"lv": 2,
+"q": "She ___ long straight hair.",
+"options": [
+"has",
+"have",
+"is",
+"are"
+],
+"answer": 0,
+"explain": "She(그녀)에는 has를 써요."
+},
+{
+"id": "b57",
+"unit": 4,
+"lv": 2,
+"q": "He's ___ a blue shirt.",
+"options": [
+"wearing",
+"wear",
+"wears",
+"has"
+],
+"answer": 0,
+"explain": "He's wearing ~ = 그는 ~을 입고 있어요."
+},
+{
+"id": "b58",
+"unit": 4,
+"lv": 2,
+"q": "\"그녀는 안경을 쓰고 있어.\"를 영어로 하면?",
+"options": [
+"She's wearing glasses.",
+"She has wearing glasses.",
+"She wear glasses is.",
+"She glasses wearing."
+],
+"answer": 0,
+"explain": "be wearing + 옷·안경 = ~을 입고(쓰고) 있다"
+},
+{
+"id": "b59",
+"unit": 4,
+"lv": 2,
+"q": "What does she look ___?",
+"options": [
+"like",
+"at",
+"for",
+"to"
+],
+"answer": 0,
+"explain": "What does she look like? = 그녀는 어떻게 생겼니?"
+},
+{
+"id": "b60",
+"unit": 4,
+"lv": 2,
+"q": "\"He has short curly hair.\"의 뜻은?",
+"options": [
+"그는 짧은 곱슬머리예요.",
+"그는 긴 생머리예요.",
+"그는 모자를 쓰고 있어요.",
+"그는 키가 커요."
+],
+"answer": 0,
+"explain": "short curly hair = 짧은 곱슬머리"
+},
+{
+"id": "b61",
+"unit": 4,
+"lv": 3,
+"q": "A: I'm looking for my brother.\nB: What does he look like?\nA: He has short hair. He's wearing a red cap.\n\n동생의 모습은?",
+"options": [
+"짧은 머리, 빨간 모자",
+"긴 머리, 빨간 모자",
+"짧은 머리, 파란 모자",
+"곱슬머리, 안경"
+],
+"answer": 0,
+"explain": "short hair, a red cap"
+},
+{
+"id": "b62",
+"unit": 4,
+"lv": 3,
+"q": "Mina has long curly hair. She's wearing a yellow skirt.\n\nMina가 입고 있는 것은?",
+"options": [
+"노란 치마",
+"노란 셔츠",
+"파란 치마",
+"빨간 모자"
+],
+"answer": 0,
+"explain": "a yellow skirt = 노란 치마"
+},
+{
+"id": "b63",
+"unit": 4,
+"lv": 3,
+"q": "바르게 쓴 문장은?",
+"options": [
+"He has short curly hair.",
+"He have short curly hair.",
+"He has curly short hair.",
+"He is short curly hair."
+],
+"answer": 0,
+"explain": "He has + 길이 + 모양 + hair."
+},
+{
+"id": "b64",
+"unit": 4,
+"lv": 3,
+"q": "A: Is she your sister?\nB: ___ She's wearing glasses, too.",
+"options": [
+"Yes, she is.",
+"Yes, I am.",
+"No, he isn't.",
+"Yes, I do."
+],
+"answer": 0,
+"explain": "Is she ~? → Yes, she is. / No, she isn't."
+},
+{
+"id": "b65",
+"unit": 5,
+"lv": 1,
+"q": "\"once\"의 뜻은?",
+"options": [
+"한 번",
+"두 번",
+"세 번",
+"자주"
+],
+"answer": 0,
+"explain": "once = 한 번"
+},
+{
+"id": "b66",
+"unit": 5,
+"lv": 1,
+"q": "\"twice\"의 뜻은?",
+"options": [
+"두 번",
+"한 번",
+"세 번",
+"매일"
+],
+"answer": 0,
+"explain": "twice = 두 번"
+},
+{
+"id": "b67",
+"unit": 5,
+"lv": 1,
+"q": "\"exercise\"의 뜻은?",
+"options": [
+"운동하다",
+"공부하다",
+"요리하다",
+"청소하다"
+],
+"answer": 0,
+"explain": "exercise = 운동하다"
+},
+{
+"id": "b68",
+"unit": 5,
+"lv": 1,
+"q": "\"a week\"의 뜻은?",
+"options": [
+"일주일에",
+"하루에",
+"한 달에",
+"일 년에"
+],
+"answer": 0,
+"explain": "a week = 일주일에"
+},
+{
+"id": "b69",
+"unit": 5,
+"lv": 1,
+"q": "\"brush my teeth\"의 뜻은?",
+"options": [
+"이를 닦다",
+"손을 씻다",
+"머리를 빗다",
+"세수하다"
+],
+"answer": 0,
+"explain": "brush my teeth = 이를 닦다"
+},
+{
+"id": "b70",
+"unit": 5,
+"lv": 1,
+"q": "\"세 번\"을 영어로 하면?",
+"options": [
+"three times",
+"third times",
+"three time",
+"thrice time"
+],
+"answer": 0,
+"explain": "세 번 = three times"
+},
+{
+"id": "b71",
+"unit": 5,
+"lv": 2,
+"q": "A: How often do you exercise?\nB: ___",
+"options": [
+"Three times a week.",
+"I'm good at it.",
+"It's on Monday.",
+"I want to be a doctor."
+],
+"answer": 0,
+"explain": "얼마나 자주 하는지 물으면 횟수 + 기간으로 대답해요."
+},
+{
+"id": "b72",
+"unit": 5,
+"lv": 2,
+"q": "___ often do you read books?",
+"options": [
+"How",
+"What",
+"When",
+"Where"
+],
+"answer": 0,
+"explain": "How often ~? = 얼마나 자주 ~하니?"
+},
+{
+"id": "b73",
+"unit": 5,
+"lv": 2,
+"q": "I brush my teeth three times ___ day.",
+"options": [
+"a",
+"an",
+"the",
+"one"
+],
+"answer": 0,
+"explain": "하루에 = a day"
+},
+{
+"id": "b74",
+"unit": 5,
+"lv": 2,
+"q": "\"나는 일주일에 두 번 수영해.\"를 영어로 하면?",
+"options": [
+"I swim twice a week.",
+"I swim two a week.",
+"I swim twice week.",
+"I twice swim a week."
+],
+"answer": 0,
+"explain": "두 번 = twice, 일주일에 = a week"
+},
+{
+"id": "b75",
+"unit": 5,
+"lv": 2,
+"q": "\"once a month\"의 뜻은?",
+"options": [
+"한 달에 한 번",
+"한 주에 한 번",
+"하루에 한 번",
+"일 년에 한 번"
+],
+"answer": 0,
+"explain": "once a month = 한 달에 한 번"
+},
+{
+"id": "b76",
+"unit": 5,
+"lv": 2,
+"q": "A: I exercise every day.\nB: ___",
+"options": [
+"Good for you!",
+"I'm sorry.",
+"Sorry?",
+"No, thanks."
+],
+"answer": 0,
+"explain": "잘했다고 칭찬할 때 Good for you!"
+},
+{
+"id": "b77",
+"unit": 5,
+"lv": 3,
+"q": "A: How often do you eat breakfast?\nB: Every day.\n\nB는 아침을 얼마나 자주 먹나요?",
+"options": [
+"매일",
+"일주일에 한 번",
+"가끔",
+"한 달에 한 번"
+],
+"answer": 0,
+"explain": "every day = 매일"
+},
+{
+"id": "b78",
+"unit": 5,
+"lv": 3,
+"q": "Junsu: I play soccer twice a week. I read books three times a week.\n\nJunsu는 축구를 얼마나 자주 하나요?",
+"options": [
+"일주일에 두 번",
+"일주일에 세 번",
+"하루에 두 번",
+"매일"
+],
+"answer": 0,
+"explain": "twice a week = 일주일에 두 번"
+},
+{
+"id": "b79",
+"unit": 5,
+"lv": 3,
+"q": "A: How often do you drink milk?\nB: ___ a day.",
+"options": [
+"Once",
+"One",
+"First",
+"Ones"
+],
+"answer": 0,
+"explain": "하루에 한 번 = once a day"
+},
+{
+"id": "b80",
+"unit": 5,
+"lv": 3,
+"q": "바르게 쓴 문장은?",
+"options": [
+"I exercise three times a week.",
+"I exercise three time a week.",
+"I exercise a week three times.",
+"I three times exercise week."
+],
+"answer": 0,
+"explain": "동사 + 횟수(three times) + 기간(a week)"
+},
+{
+"id": "b81",
+"unit": 6,
+"lv": 1,
+"q": "\"trip\"의 뜻은?",
+"options": [
+"여행",
+"숙제",
+"운동",
+"수업"
+],
+"answer": 0,
+"explain": "trip = 여행. go on a trip = 여행을 가다"
+},
+{
+"id": "b82",
+"unit": 6,
+"lv": 1,
+"q": "\"vacation\"의 뜻은?",
+"options": [
+"방학, 휴가",
+"주말",
+"생일",
+"축제"
+],
+"answer": 0,
+"explain": "vacation = 방학, 휴가"
+},
+{
+"id": "b83",
+"unit": 6,
+"lv": 1,
+"q": "\"visit\"의 뜻은?",
+"options": [
+"방문하다",
+"기다리다",
+"만들다",
+"고르다"
+],
+"answer": 0,
+"explain": "visit = 방문하다"
+},
+{
+"id": "b84",
+"unit": 6,
+"lv": 1,
+"q": "\"go camping\"의 뜻은?",
+"options": [
+"캠핑하러 가다",
+"수영하러 가다",
+"낚시하러 가다",
+"등산하러 가다"
+],
+"answer": 0,
+"explain": "go camping = 캠핑하러 가다"
+},
+{
+"id": "b85",
+"unit": 6,
+"lv": 1,
+"q": "\"grandparents\"의 뜻은?",
+"options": [
+"조부모님",
+"부모님",
+"형제",
+"사촌"
+],
+"answer": 0,
+"explain": "grandparents = 할아버지 할머니"
+},
+{
+"id": "b86",
+"unit": 6,
+"lv": 1,
+"q": "\"이번 여름에\"를 영어로 하면?",
+"options": [
+"this summer",
+"last summer",
+"every summer",
+"next to summer"
+],
+"answer": 0,
+"explain": "this summer = 이번 여름에"
+},
+{
+"id": "b87",
+"unit": 6,
+"lv": 2,
+"q": "A: What are you going to do this summer?\nB: ___",
+"options": [
+"I'm going to go on a trip.",
+"I went to the beach.",
+"I'm good at swimming.",
+"Twice a week."
+],
+"answer": 0,
+"explain": "계획을 물으면 I'm going to ~.로 대답해요."
+},
+{
+"id": "b88",
+"unit": 6,
+"lv": 2,
+"q": "I'm going ___ visit my grandparents.",
+"options": [
+"to",
+"at",
+"on",
+"for"
+],
+"answer": 0,
+"explain": "be going to + 동사원형 = ~할 예정이다"
+},
+{
+"id": "b89",
+"unit": 6,
+"lv": 2,
+"q": "I'm going to ___ swimming.",
+"options": [
+"go",
+"goes",
+"going",
+"went"
+],
+"answer": 0,
+"explain": "be going to 뒤에는 동사원형(go)을 써요."
+},
+{
+"id": "b90",
+"unit": 6,
+"lv": 2,
+"q": "\"나는 부산에 갈 거야.\"를 영어로 하면?",
+"options": [
+"I'm going to go to Busan.",
+"I'm go to Busan going.",
+"I going to go Busan.",
+"I'm going Busan to go."
+],
+"answer": 0,
+"explain": "I'm going to go to + 장소."
+},
+{
+"id": "b91",
+"unit": 6,
+"lv": 2,
+"q": "What are you going ___ do?",
+"options": [
+"to",
+"for",
+"at",
+"in"
+],
+"answer": 0,
+"explain": "What are you going to do? = 무엇을 할 예정이니?"
+},
+{
+"id": "b92",
+"unit": 6,
+"lv": 2,
+"q": "A: I'm going to go camping.\nB: ___",
+"options": [
+"Sounds fun!",
+"I'm sorry.",
+"It's on the second floor.",
+"Sorry?"
+],
+"answer": 0,
+"explain": "재미있겠다고 맞장구칠 때 Sounds fun!"
+},
+{
+"id": "b93",
+"unit": 6,
+"lv": 3,
+"q": "A: Where are you going to go this winter?\nB: I'm going to go to Jeju-do.\nA: What are you going to do there?\nB: ___",
+"options": [
+"I'm going to ride a horse.",
+"I'm in the sixth grade.",
+"It's on May 5th.",
+"I like summer."
+],
+"answer": 0,
+"explain": "그곳에서 할 일을 I'm going to ~.로 말해요."
+},
+{
+"id": "b94",
+"unit": 6,
+"lv": 3,
+"q": "Yuna: This summer, I'm going to visit my uncle in Gangneung. I'm going to swim in the sea.\n\nYuna가 할 일은?",
+"options": [
+"바다에서 수영하기",
+"산에 오르기",
+"박물관 가기",
+"캠핑하기"
+],
+"answer": 0,
+"explain": "swim in the sea = 바다에서 수영하다"
+},
+{
+"id": "b95",
+"unit": 6,
+"lv": 3,
+"q": "바르게 쓴 문장은?",
+"options": [
+"I'm going to take pictures.",
+"I'm going to took pictures.",
+"I going to take pictures.",
+"I'm going take to pictures."
+],
+"answer": 0,
+"explain": "be going to + 동사원형"
+},
+{
+"id": "b96",
+"unit": 6,
+"lv": 3,
+"q": "A: Are you going to go on a trip?\nB: ___ I'm going to go to Gyeongju.",
+"options": [
+"Yes, I am.",
+"Yes, I do.",
+"No, I'm not.",
+"Yes, it is."
+],
+"answer": 0,
+"explain": "Are you going to ~? → Yes, I am. / No, I'm not."
+},
+{
+"id": "b97",
+"unit": 7,
+"lv": 1,
+"q": "\"season\"의 뜻은?",
+"options": [
+"계절",
+"날씨",
+"휴일",
+"방학"
+],
+"answer": 0,
+"explain": "season = 계절"
+},
+{
+"id": "b98",
+"unit": 7,
+"lv": 1,
+"q": "\"winter\"의 뜻은?",
+"options": [
+"겨울",
+"봄",
+"여름",
+"가을"
+],
+"answer": 0,
+"explain": "winter = 겨울"
+},
+{
+"id": "b99",
+"unit": 7,
+"lv": 1,
+"q": "\"가을\"을 영어로 하면?",
+"options": [
+"fall",
+"spring",
+"summer",
+"winter"
+],
+"answer": 0,
+"explain": "가을 = fall (autumn)"
+},
+{
+"id": "b100",
+"unit": 7,
+"lv": 1,
+"q": "\"spring\"의 뜻은?",
+"options": [
+"봄",
+"여름",
+"가을",
+"겨울"
+],
+"answer": 0,
+"explain": "spring = 봄"
+},
+{
+"id": "b101",
+"unit": 7,
+"lv": 1,
+"q": "\"go skiing\"의 뜻은?",
+"options": [
+"스키 타러 가다",
+"수영하러 가다",
+"꽃을 보러 가다",
+"자전거 타러 가다"
+],
+"answer": 0,
+"explain": "go skiing = 스키 타러 가다"
+},
+{
+"id": "b102",
+"unit": 7,
+"lv": 1,
+"q": "\"because\"의 뜻은?",
+"options": [
+"왜냐하면",
+"그리고",
+"그러나",
+"그래서"
+],
+"answer": 0,
+"explain": "because = 왜냐하면, ~ 때문에"
+},
+{
+"id": "b103",
+"unit": 7,
+"lv": 2,
+"q": "A: Which season do you like?\nB: ___",
+"options": [
+"I like summer.",
+"It's sunny.",
+"I'm going to swim.",
+"Three times a week."
+],
+"answer": 0,
+"explain": "좋아하는 계절은 I like + 계절.로 말해요."
+},
+{
+"id": "b104",
+"unit": 7,
+"lv": 2,
+"q": "A: Why do you like winter?\nB: ___ I can make a snowman.",
+"options": [
+"Because",
+"And",
+"But",
+"So"
+],
+"answer": 0,
+"explain": "까닭을 말할 때 Because ~."
+},
+{
+"id": "b105",
+"unit": 7,
+"lv": 2,
+"q": "___ season do you like?",
+"options": [
+"Which",
+"Where",
+"How",
+"Who"
+],
+"answer": 0,
+"explain": "Which season do you like? = 어느 계절을 좋아하니?"
+},
+{
+"id": "b106",
+"unit": 7,
+"lv": 2,
+"q": "\"나는 봄을 좋아해. 꽃을 볼 수 있거든.\"을 영어로 하면?",
+"options": [
+"I like spring. Because I can see flowers.",
+"I like spring. But I see flowers.",
+"I spring like. Because flowers.",
+"I like flowers. Because spring."
+],
+"answer": 0,
+"explain": "I like + 계절. Because I can ~."
+},
+{
+"id": "b107",
+"unit": 7,
+"lv": 2,
+"q": "I like summer because I ___ swim in the sea.",
+"options": [
+"can",
+"am",
+"do",
+"going"
+],
+"answer": 0,
+"explain": "can + 동사원형 = ~할 수 있다"
+},
+{
+"id": "b108",
+"unit": 7,
+"lv": 2,
+"q": "\"Why do you like fall?\"의 뜻은?",
+"options": [
+"왜 가을을 좋아하니?",
+"가을에 무엇을 하니?",
+"가을은 언제니?",
+"가을 날씨는 어떠니?"
+],
+"answer": 0,
+"explain": "Why = 왜"
+},
+{
+"id": "b109",
+"unit": 7,
+"lv": 3,
+"q": "A: Which season do you like?\nB: I like winter.\nA: Why?\nB: ___",
+"options": [
+"Because I can go skiing.",
+"Because I can swim in the sea.",
+"Because I can see cherry blossoms.",
+"Because it's hot."
+],
+"answer": 0,
+"explain": "겨울에 할 수 있는 일 = 스키 타기"
+},
+{
+"id": "b110",
+"unit": 7,
+"lv": 3,
+"q": "Hana: I like fall. Because I can see colorful leaves.\n\nHana가 가을을 좋아하는 까닭은?",
+"options": [
+"알록달록한 단풍을 볼 수 있어서",
+"눈사람을 만들 수 있어서",
+"수영할 수 있어서",
+"꽃을 볼 수 있어서"
+],
+"answer": 0,
+"explain": "colorful leaves = 알록달록한 잎(단풍)"
+},
+{
+"id": "b111",
+"unit": 7,
+"lv": 3,
+"q": "In summer, it's hot. I can eat ice cream.\n\n이 글은 어느 계절에 대한 것인가요?",
+"options": [
+"여름",
+"봄",
+"가을",
+"겨울"
+],
+"answer": 0,
+"explain": "hot, ice cream → summer(여름)"
+},
+{
+"id": "b112",
+"unit": 7,
+"lv": 3,
+"q": "바르게 쓴 것은?",
+"options": [
+"season",
+"seson",
+"seazon",
+"sieson"
+],
+"answer": 0,
+"explain": "계절 = s-e-a-s-o-n"
+},
+{
+"id": "b113",
+"unit": 8,
+"lv": 1,
+"q": "\"faster\"의 뜻은?",
+"options": [
+"더 빠른",
+"더 느린",
+"더 큰",
+"더 무거운"
+],
+"answer": 0,
+"explain": "fast(빠른) → faster(더 빠른)"
+},
+{
+"id": "b114",
+"unit": 8,
+"lv": 1,
+"q": "\"taller\"의 뜻은?",
+"options": [
+"키가 더 큰",
+"더 짧은",
+"더 강한",
+"더 작은"
+],
+"answer": 0,
+"explain": "tall(키가 큰) → taller(키가 더 큰)"
+},
+{
+"id": "b115",
+"unit": 8,
+"lv": 1,
+"q": "\"heavy\"의 뜻은?",
+"options": [
+"무거운",
+"가벼운",
+"빠른",
+"긴"
+],
+"answer": 0,
+"explain": "heavy = 무거운 → heavier = 더 무거운"
+},
+{
+"id": "b116",
+"unit": 8,
+"lv": 1,
+"q": "\"strong\"의 뜻은?",
+"options": [
+"힘이 센",
+"약한",
+"느린",
+"작은"
+],
+"answer": 0,
+"explain": "strong = 힘이 센 → stronger"
+},
+{
+"id": "b117",
+"unit": 8,
+"lv": 1,
+"q": "\"bigger\"의 뜻은?",
+"options": [
+"더 큰",
+"더 작은",
+"더 높은",
+"더 빠른"
+],
+"answer": 0,
+"explain": "big → bigger (g를 하나 더 써요)"
+},
+{
+"id": "b118",
+"unit": 8,
+"lv": 1,
+"q": "\"slow\"의 반대말은?",
+"options": [
+"fast",
+"tall",
+"small",
+"short"
+],
+"answer": 0,
+"explain": "slow(느린) ↔ fast(빠른)"
+},
+{
+"id": "b119",
+"unit": 8,
+"lv": 2,
+"q": "I'm faster ___ you.",
+"options": [
+"than",
+"then",
+"that",
+"and"
+],
+"answer": 0,
+"explain": "A + 비교하는 말 + than B = A가 B보다 더 ~하다"
+},
+{
+"id": "b120",
+"unit": 8,
+"lv": 2,
+"q": "An elephant is ___ than a dog.",
+"options": [
+"bigger",
+"big",
+"biger",
+"more big"
+],
+"answer": 0,
+"explain": "big의 비교: bigger"
+},
+{
+"id": "b121",
+"unit": 8,
+"lv": 2,
+"q": "A: Who is taller, Tom or Jina?\nB: ___",
+"options": [
+"Jina is taller than Tom.",
+"Jina is tall Tom.",
+"Jina taller Tom.",
+"Jina is taller then Tom."
+],
+"answer": 0,
+"explain": "Who is taller? → ~ is taller than ~."
+},
+{
+"id": "b122",
+"unit": 8,
+"lv": 2,
+"q": "\"치타는 말보다 빨라.\"를 영어로 하면?",
+"options": [
+"A cheetah is faster than a horse.",
+"A cheetah is fast than a horse.",
+"A horse is faster than a cheetah.",
+"A cheetah faster is a horse."
+],
+"answer": 0,
+"explain": "A cheetah is faster than a horse."
+},
+{
+"id": "b123",
+"unit": 8,
+"lv": 2,
+"q": "My bag is ___ than your bag.",
+"options": [
+"heavier",
+"heavyer",
+"heavy",
+"more heavier"
+],
+"answer": 0,
+"explain": "heavy → heavier (y를 i로 바꾸고 er)"
+},
+{
+"id": "b124",
+"unit": 8,
+"lv": 2,
+"q": "\"small\"의 비교하는 말은?",
+"options": [
+"smaller",
+"smallest",
+"more small",
+"smaler"
+],
+"answer": 0,
+"explain": "small → smaller"
+},
+{
+"id": "b125",
+"unit": 8,
+"lv": 3,
+"q": "A: I can run 50m in 8 seconds.\nB: I can run 50m in 9 seconds.\n\n누가 더 빠른가요?",
+"options": [
+"A",
+"B",
+"둘이 같다",
+"알 수 없다"
+],
+"answer": 0,
+"explain": "8초가 9초보다 빨라요. A is faster than B."
+},
+{
+"id": "b126",
+"unit": 8,
+"lv": 3,
+"q": "A: How tall are you?\nB: I'm 150cm tall.\nA: I'm 145cm tall. You're ___ than me.",
+"options": [
+"taller",
+"shorter",
+"faster",
+"older"
+],
+"answer": 0,
+"explain": "150cm > 145cm → taller"
+},
+{
+"id": "b127",
+"unit": 8,
+"lv": 3,
+"q": "The giraffe is 5m tall. The elephant is 3m tall.\n\n바른 문장은?",
+"options": [
+"The giraffe is taller than the elephant.",
+"The elephant is taller than the giraffe.",
+"The giraffe is shorter than the elephant.",
+"The elephant is bigger than tall."
+],
+"answer": 0,
+"explain": "5m > 3m"
+},
+{
+"id": "b128",
+"unit": 8,
+"lv": 3,
+"q": "바르게 쓴 문장은?",
+"options": [
+"I'm stronger than my brother.",
+"I'm strong than my brother.",
+"I'm stronger then my brother.",
+"I stronger than my brother."
+],
+"answer": 0,
+"explain": "stronger than ~"
+},
+{
+"id": "b129",
+"unit": 9,
+"lv": 1,
+"q": "\"bus\"의 뜻은?",
+"options": [
+"기차",
+"버스",
+"택시",
+"지하철"
+],
+"answer": 1,
+"explain": "bus = 버스"
+},
+{
+"id": "b130",
+"unit": 9,
+"lv": 1,
+"q": "\"subway\"의 뜻은?",
+"options": [
+"지하철",
+"자전거",
+"비행기",
+"배"
+],
+"answer": 0,
+"explain": "subway = 지하철. Subway Line 4 = 지하철 4호선"
+},
+{
+"id": "b131",
+"unit": 9,
+"lv": 1,
+"q": "\"택시\"를 영어로 하면?",
+"options": [
+"train",
+"bus",
+"taxi",
+"subway"
+],
+"answer": 2,
+"explain": "택시 = taxi"
+},
+{
+"id": "b132",
+"unit": 9,
+"lv": 1,
+"q": "\"train\"의 뜻은?",
+"options": [
+"버스",
+"트럭",
+"기차",
+"택시"
+],
+"answer": 2,
+"explain": "train = 기차"
+},
+{
+"id": "b133",
+"unit": 9,
+"lv": 1,
+"q": "\"museum\"의 뜻은?",
+"options": [
+"박물관",
+"도서관",
+"병원",
+"은행"
+],
+"answer": 0,
+"explain": "museum = 박물관. How Can I Get to the Museum?"
+},
+{
+"id": "b134",
+"unit": 9,
+"lv": 1,
+"q": "\"도서관\"을 영어로 하면?",
+"options": [
+"library",
+"bank",
+"park",
+"zoo"
+],
+"answer": 0,
+"explain": "도서관 = library"
+},
+{
+"id": "b135",
+"unit": 9,
+"lv": 1,
+"q": "\"zoo\"의 뜻은?",
+"options": [
+"공원",
+"동물원",
+"시장",
+"학교"
+],
+"answer": 1,
+"explain": "zoo = 동물원"
+},
+{
+"id": "b136",
+"unit": 9,
+"lv": 1,
+"q": "\"hospital\"의 뜻은?",
+"options": [
+"은행",
+"식당",
+"병원",
+"꽃집"
+],
+"answer": 2,
+"explain": "hospital = 병원"
+},
+{
+"id": "b137",
+"unit": 9,
+"lv": 1,
+"q": "\"toy store\"의 뜻은?",
+"options": [
+"장난감 가게",
+"꽃집",
+"서점",
+"빵집"
+],
+"answer": 0,
+"explain": "toy store = 장난감 가게"
+},
+{
+"id": "b138",
+"unit": 9,
+"lv": 1,
+"q": "\"market\"의 뜻은?",
+"options": [
+"궁전",
+"시장",
+"공원",
+"은행"
+],
+"answer": 1,
+"explain": "market = 시장. night market = 야시장"
+},
+{
+"id": "b139",
+"unit": 9,
+"lv": 1,
+"q": "\"get off\"의 뜻은?",
+"options": [
+"타다",
+"(차에서) 내리다",
+"걷다",
+"기다리다"
+],
+"answer": 1,
+"explain": "get off = (버스·지하철에서) 내리다"
+},
+{
+"id": "b140",
+"unit": 9,
+"lv": 1,
+"q": "다음 중 교통수단이 아닌 것은?",
+"options": [
+"bus",
+"taxi",
+"library",
+"train"
+],
+"answer": 2,
+"explain": "library(도서관)는 장소예요."
+},
+{
+"id": "b141",
+"unit": 9,
+"lv": 2,
+"q": "🦁 동물원에 가는 방법을 물어볼 때 알맞은 말은?",
+"options": [
+"How can I get to the zoo?",
+"What can I get to the zoo?",
+"Where is the zoo number?",
+"How can I get off the zoo?"
+],
+"answer": 0,
+"explain": "~에 어떻게 가나요? = How can I get to ~?"
+},
+{
+"id": "b142",
+"unit": 9,
+"lv": 2,
+"q": "How can I ___ to the museum?",
+"options": [
+"go",
+"take",
+"get",
+"come"
+],
+"answer": 2,
+"explain": "How can I get to ~? 에서는 get을 써요."
+},
+{
+"id": "b143",
+"unit": 9,
+"lv": 2,
+"q": "___ can I get to the library?",
+"options": [
+"What",
+"How",
+"Who",
+"When"
+],
+"answer": 1,
+"explain": "가는 \"방법\"을 물을 때는 How를 써요."
+},
+{
+"id": "b144",
+"unit": 9,
+"lv": 2,
+"q": "___ Bus Number 5 and get off at the park.",
+"options": [
+"Take",
+"Get",
+"Go",
+"Ride"
+],
+"answer": 0,
+"explain": "Take ~ = ~을 타세요"
+},
+{
+"id": "b145",
+"unit": 9,
+"lv": 2,
+"q": "Take Subway Line 4 and get ___ at the zoo.",
+"options": [
+"on",
+"in",
+"off",
+"up"
+],
+"answer": 2,
+"explain": "get off = 내리다"
+},
+{
+"id": "b146",
+"unit": 9,
+"lv": 2,
+"q": "🚌 3번 버스 ➜ 🏛️ 박물관에서 내리기",
+"options": [
+"Take Bus Number 3 and get off at the museum.",
+"Take Bus Number 4 and get off at the museum.",
+"Take Bus Number 3 and get off at the zoo.",
+"Take Bus Number 3 and get on at the museum."
+],
+"answer": 0,
+"explain": "3번 버스를 타고 박물관에서 내리세요."
+},
+{
+"id": "b147",
+"unit": 9,
+"lv": 2,
+"q": "🚇 지하철 2호선 ➜ 📚 도서관에서 내리기",
+"options": [
+"Take Subway Line 3 and get off at the library.",
+"Take Subway Line 2 and get off at the library.",
+"Take Subway Line 2 and get off at the park.",
+"Take Bus Number 2 and get off at the library."
+],
+"answer": 1,
+"explain": "지하철 2호선을 타고 도서관에서 내리세요."
+},
+{
+"id": "b148",
+"unit": 9,
+"lv": 2,
+"q": "🚌 8번 버스 ➜ 🏥 병원에서 내리기",
+"options": [
+"Take Bus Number 8 and get off at the bank.",
+"Take Bus Number 6 and get off at the hospital.",
+"Take Bus Number 8 and get off at the hospital.",
+"Take Subway Line 8 and get off at the hospital."
+],
+"answer": 2,
+"explain": "8번 버스를 타고 병원에서 내리세요."
+},
+{
+"id": "b149",
+"unit": 9,
+"lv": 2,
+"q": "🚕 택시 ➜ 🧸 장난감 가게에서 내리기",
+"options": [
+"Take a taxi and get off at the toy store.",
+"Take taxi and get off at the toy store.",
+"Take a taxi and get on at the toy store.",
+"Take the subway and get off at the toy store."
+],
+"answer": 0,
+"explain": "택시는 a taxi라고 해요."
+},
+{
+"id": "b150",
+"unit": 9,
+"lv": 2,
+"q": "🚆 기차 ➜ 🌳 공원에서 내리기",
+"options": [
+"Take a Bus Number and get off at the park.",
+"Take the train and get off at the zoo.",
+"Take the train and get up at the park.",
+"Take the train and get off at the park."
+],
+"answer": 3,
+"explain": "기차는 the train이라고 해요."
+},
+{
+"id": "b151",
+"unit": 9,
+"lv": 2,
+"q": "A: How can I get to the bank?\nB: ___",
+"options": [
+"Take Subway Line 1 and get off at the bank.",
+"It's sunny today.",
+"I'd like to have pizza.",
+"I like spring."
+],
+"answer": 0,
+"explain": "길을 물으면 타는 것과 내리는 곳을 알려 줘요."
+},
+{
+"id": "b152",
+"unit": 9,
+"lv": 2,
+"q": "\"지하철 4호선을 타고 동물원에서 내리세요.\"를 영어로 하면?",
+"options": [
+"Get Subway Line 4 and take off at the zoo.",
+"Take Subway Line 4 and get off at the zoo.",
+"Take the zoo and get off at Subway Line 4.",
+"Take Subway Line 4 and get on at the zoo."
+],
+"answer": 1,
+"explain": "Take + 교통수단 + and get off at + 장소."
+},
+{
+"id": "b153",
+"unit": 9,
+"lv": 2,
+"q": "\"between\"의 뜻은?",
+"options": [
+"~ 뒤에",
+"~ 앞에",
+"~ 사이에",
+"~ 옆에"
+],
+"answer": 2,
+"explain": "between A and B = A와 B 사이에"
+},
+{
+"id": "b154",
+"unit": 9,
+"lv": 2,
+"q": "\"behind\"의 뜻은?",
+"options": [
+"~ 뒤에",
+"~ 위에",
+"~ 옆에",
+"~ 앞에"
+],
+"answer": 0,
+"explain": "behind = ~ 뒤에"
+},
+{
+"id": "b155",
+"unit": 9,
+"lv": 2,
+"q": "\"~ 앞에\"라는 뜻의 표현은?",
+"options": [
+"next to",
+"in front of",
+"between",
+"behind"
+],
+"answer": 1,
+"explain": "in front of = ~ 앞에"
+},
+{
+"id": "b156",
+"unit": 9,
+"lv": 2,
+"q": "\"~ 옆에\"라는 뜻의 표현은?",
+"options": [
+"next to",
+"behind",
+"between",
+"get off"
+],
+"answer": 0,
+"explain": "next to = ~ 옆에"
+},
+{
+"id": "b157",
+"unit": 9,
+"lv": 2,
+"q": "🏦 ⭐ 🏫\n⭐는 어디에 있나요?",
+"options": [
+"It's between the bank and the school.",
+"It's behind the bank.",
+"It's next to the hospital.",
+"It's in front of the museum."
+],
+"answer": 0,
+"explain": "은행과 학교 사이에 있어요."
+},
+{
+"id": "b158",
+"unit": 9,
+"lv": 2,
+"q": "⭐ 🏥\n⭐는 병원 옆에 있어요. 알맞은 문장은?",
+"options": [
+"It's behind the hospital.",
+"It's next to the hospital.",
+"It's in front of the hospital.",
+"It's between the hospital."
+],
+"answer": 1,
+"explain": "next to = ~ 옆에"
+},
+{
+"id": "b159",
+"unit": 9,
+"lv": 2,
+"q": "🏛️ 바로 앞에 ⭐가 있어요. 알맞은 문장은?",
+"options": [
+"It's in front of the museum.",
+"It's behind the museum.",
+"It's next to the zoo.",
+"It's between the museum."
+],
+"answer": 0,
+"explain": "in front of = ~ 앞에"
+},
+{
+"id": "b160",
+"unit": 9,
+"lv": 2,
+"q": "📚 건물 뒤에 ⭐가 숨어 있어요. 알맞은 문장은?",
+"options": [
+"It's next to the library.",
+"It's in front of the library.",
+"It's behind the library.",
+"It's between the library."
+],
+"answer": 2,
+"explain": "behind = ~ 뒤에"
+},
+{
+"id": "b161",
+"unit": 9,
+"lv": 2,
+"q": "It's between the bank ___ the school.",
+"options": [
+"or",
+"and",
+"to",
+"at"
+],
+"answer": 1,
+"explain": "between A and B = A와 B 사이에"
+},
+{
+"id": "b162",
+"unit": 9,
+"lv": 2,
+"q": "It's in ___ of the museum.",
+"options": [
+"back",
+"next",
+"front",
+"top"
+],
+"answer": 2,
+"explain": "in front of = ~ 앞에"
+},
+{
+"id": "b163",
+"unit": 9,
+"lv": 2,
+"q": "It's next ___ the park.",
+"options": [
+"of",
+"at",
+"on",
+"to"
+],
+"answer": 3,
+"explain": "next to = ~ 옆에"
+},
+{
+"id": "b164",
+"unit": 9,
+"lv": 2,
+"q": "A: Where is the toy store?\nB: ___",
+"options": [
+"Take a taxi.",
+"It's next to the bank.",
+"I want to go.",
+"Yes, I do."
+],
+"answer": 1,
+"explain": "어디에 있는지 물으면 위치로 대답해요."
+},
+{
+"id": "b165",
+"unit": 9,
+"lv": 3,
+"q": "A: Take Bus Number 8 and get off at the bank.\nB: ___ (잘 못 들었을 때)",
+"options": [
+"Sorry?",
+"Thank you.",
+"Hello.",
+"Good job."
+],
+"answer": 0,
+"explain": "다시 말해 달라고 할 때 Sorry?라고 해요."
+},
+{
+"id": "b166",
+"unit": 9,
+"lv": 3,
+"q": "A: Take Subway Line 1 and get off at the park.\nB: Sorry?\nA: ___",
+"options": [
+"Thank you.",
+"Get on the park.",
+"Take Subway Line 1 and get off at the park.",
+"No, I can't."
+],
+"answer": 2,
+"explain": "Sorry?라고 하면 같은 말을 한 번 더 해 줘요."
+},
+{
+"id": "b167",
+"unit": 9,
+"lv": 3,
+"q": "Take ___ 3 and get off at the bank.",
+"options": [
+"the Bus Number",
+"a Bus Number",
+"Bus Number",
+"Bus Numbers"
+],
+"answer": 2,
+"explain": "Bus Number, Subway Line 앞에는 a나 the를 쓰지 않아요."
+},
+{
+"id": "b168",
+"unit": 9,
+"lv": 3,
+"q": "Take ___ 2 and get off at the library.",
+"options": [
+"Subway Line",
+"a Subway Line",
+"the Subway Line",
+"Subway Lines"
+],
+"answer": 0,
+"explain": "Subway Line 앞에는 a나 the를 쓰지 않아요."
+},
+{
+"id": "b169",
+"unit": 9,
+"lv": 3,
+"q": "Take ___ taxi and get off at the toy store.",
+"options": [
+"the",
+"an",
+"two",
+"a"
+],
+"answer": 3,
+"explain": "택시는 a taxi라고 해요."
+},
+{
+"id": "b170",
+"unit": 9,
+"lv": 3,
+"q": "바르게 쓴 문장은?",
+"options": [
+"Take a Bus Number 3.",
+"Take the Subway Line 4.",
+"Take Bus Number 3.",
+"Take Bus Number the 3."
+],
+"answer": 2,
+"explain": "버스 번호·지하철 노선 앞에는 a, the를 쓰지 않아요."
+},
+{
+"id": "b171",
+"unit": 9,
+"lv": 3,
+"q": "A: How can I get to the zoo?\nB: Take Subway Line 4 and get off at the zoo.\nA: ___",
+"options": [
+"Thank you.",
+"Sorry, I can.",
+"Get off!",
+"It's between."
+],
+"answer": 0,
+"explain": "길을 알려 주면 Thank you.라고 해요."
+},
+{
+"id": "b172",
+"unit": 9,
+"lv": 3,
+"q": "___ go to the museum together.",
+"options": [
+"Let's",
+"Let",
+"Lets'",
+"Let us to"
+],
+"answer": 0,
+"explain": "Let's ~ together. = 함께 ~하자."
+},
+{
+"id": "b173",
+"unit": 9,
+"lv": 3,
+"q": "A: Let’s go to the museum together.\nB: ___",
+"options": [
+"Sounds good!",
+"It's behind.",
+"Take the bus.",
+"How can I get?"
+],
+"answer": 0,
+"explain": "좋다고 대답할 때 Sounds good!"
+},
+{
+"id": "b174",
+"unit": 9,
+"lv": 3,
+"q": "I want to go to Job Land. I ___ learn about many jobs.",
+"options": [
+"am",
+"can",
+"do",
+"is"
+],
+"answer": 1,
+"explain": "I can ~ = 나는 ~할 수 있어요"
+},
+{
+"id": "b175",
+"unit": 9,
+"lv": 3,
+"q": "\"버스를 타세요\"에서 \"타다\"에 알맞은 말은?",
+"options": [
+"get off",
+"take",
+"go",
+"want"
+],
+"answer": 1,
+"explain": "Take the bus. = 버스를 타세요."
+},
+{
+"id": "b176",
+"unit": 9,
+"lv": 3,
+"q": "I want to ___ to the palace.",
+"options": [
+"going",
+"goes",
+"go",
+"went"
+],
+"answer": 2,
+"explain": "want to + 동사원형"
+},
+{
+"id": "b177",
+"unit": 9,
+"lv": 3,
+"q": "Sally: How can I get to the night market?\nDriver: Take this taxi. It is a small colorful car. It is cheap and fast.\n\n이 택시는 어떤가요?",
+"options": [
+"big and red",
+"cheap and fast",
+"slow and old",
+"on water"
+],
+"answer": 1,
+"explain": "cheap = (값이) 싼, fast = 빠른"
+},
+{
+"id": "b178",
+"unit": 9,
+"lv": 3,
+"q": "Sally: How can I get to the palace?\nDriver: Take this bus. It runs on land. It runs on water, too.\n\n이 버스의 특징은?",
+"options": [
+"It is a big red bus.",
+"It is very small.",
+"It runs on land and water.",
+"It flies in the sky."
+],
+"answer": 2,
+"explain": "land = 땅, 육지. 땅과 물 위를 모두 달려요."
+},
+{
+"id": "b179",
+"unit": 9,
+"lv": 3,
+"q": "Sally: How can I get to the park?\nDriver: Take this train. It is small. It is fun. You can see a beautiful sky.\n\n기차를 타면 볼 수 있는 것은?",
+"options": [
+"many robots",
+"a beautiful sky",
+"a big red bus",
+"the top floor"
+],
+"answer": 1,
+"explain": "You can see a beautiful sky."
+},
+{
+"id": "b180",
+"unit": 9,
+"lv": 3,
+"q": "Sally: How can I get to the museum?\nDriver: Take this bus. It is a big red bus. You can sit on the top floor.\n\n버스에서 앉을 수 있는 곳은?",
+"options": [
+"the water",
+"the sky",
+"the market",
+"the top floor"
+],
+"answer": 3,
+"explain": "top floor = 꼭대기 층 (2층 버스의 위층)"
+},
+{
+"id": "b181",
+"unit": 9,
+"lv": 3,
+"q": "I want to go to Job Land. Take Bus Number 2 and get off at ABC Library. It’s between the library and the flower shop.\n\nJob Land는 어디에 있나요?",
+"options": [
+"behind the library",
+"next to the bank",
+"between the library and the flower shop",
+"in front of the school"
+],
+"answer": 2,
+"explain": "between the library and the flower shop = 도서관과 꽃집 사이"
+},
+{
+"id": "b182",
+"unit": 9,
+"lv": 3,
+"q": "I want to go to Job Land. Take Bus Number 2 and get off at ABC Library.\n\nJob Land에 가려면 무엇을 타나요?",
+"options": [
+"Bus Number 2",
+"Subway Line 2",
+"a taxi",
+"the train"
+],
+"answer": 0,
+"explain": "Take Bus Number 2 = 2번 버스를 타세요."
+},
+{
+"id": "b183",
+"unit": 9,
+"lv": 3,
+"q": "Star Library: You can read books. You can watch movies, too. Take Bus Number 10 and get off at the market. It’s behind the market.\n\nStar Library는 어디에 있나요?",
+"options": [
+"next to the market",
+"behind the market",
+"in front of the bank",
+"between the bank and the market"
+],
+"answer": 1,
+"explain": "It's behind the market. = 시장 뒤에 있어요."
+},
+{
+"id": "b184",
+"unit": 9,
+"lv": 3,
+"q": "Star Library: You can read books. You can watch movies, too.\n\nStar Library에서 할 수 있는 것은?",
+"options": [
+"ride a bike and swim",
+"see robots",
+"read books and watch movies",
+"eat pizza"
+],
+"answer": 2,
+"explain": "read books(책 읽기), watch movies(영화 보기)"
+},
+{
+"id": "b185",
+"unit": 9,
+"lv": 3,
+"q": "\"도서관\"을 바르게 쓴 것은?",
+"options": [
+"libary",
+"library",
+"liberary",
+"librery"
+],
+"answer": 1,
+"explain": "l-i-b-r-a-r-y"
+},
+{
+"id": "b186",
+"unit": 9,
+"lv": 3,
+"q": "\"박물관\"을 바르게 쓴 것은?",
+"options": [
+"musium",
+"museom",
+"museum",
+"mueseum"
+],
+"answer": 2,
+"explain": "m-u-s-e-u-m"
+},
+{
+"id": "b187",
+"unit": 9,
+"lv": 3,
+"q": "\"~ 사이에\"를 바르게 쓴 것은?",
+"options": [
+"betwen",
+"between",
+"bitween",
+"betweeen"
+],
+"answer": 1,
+"explain": "b-e-t-w-e-e-n"
+},
+{
+"id": "b188",
+"unit": 9,
+"lv": 3,
+"q": "\"지하철\"을 바르게 쓴 것은?",
+"options": [
+"subwey",
+"sabway",
+"subway",
+"subwy"
+],
+"answer": 2,
+"explain": "s-u-b-w-a-y"
+},
+{
+"id": "b189",
+"unit": 10,
+"lv": 1,
+"q": "\"sweet\"의 뜻은?",
+"options": [
+"달콤한",
+"짠",
+"매운",
+"신"
+],
+"answer": 0,
+"explain": "sweet = 달콤한"
+},
+{
+"id": "b190",
+"unit": 10,
+"lv": 1,
+"q": "\"salty\"의 뜻은?",
+"options": [
+"짠",
+"단",
+"쓴",
+"신"
+],
+"answer": 0,
+"explain": "salty = 짠"
+},
+{
+"id": "b191",
+"unit": 10,
+"lv": 1,
+"q": "\"spicy\"의 뜻은?",
+"options": [
+"매운",
+"달콤한",
+"부드러운",
+"차가운"
+],
+"answer": 0,
+"explain": "spicy = 매운"
+},
+{
+"id": "b192",
+"unit": 10,
+"lv": 1,
+"q": "\"sour\"의 뜻은?",
+"options": [
+"신",
+"짠",
+"매운",
+"단"
+],
+"answer": 0,
+"explain": "sour = (맛이) 신"
+},
+{
+"id": "b193",
+"unit": 10,
+"lv": 1,
+"q": "\"과일 샐러드\"를 영어로 하면?",
+"options": [
+"fruit salad",
+"fried rice",
+"fruit juice",
+"fish salad"
+],
+"answer": 0,
+"explain": "과일 샐러드 = fruit salad"
+},
+{
+"id": "b194",
+"unit": 10,
+"lv": 1,
+"q": "\"delicious\"의 뜻은?",
+"options": [
+"아주 맛있는",
+"배고픈",
+"배부른",
+"뜨거운"
+],
+"answer": 0,
+"explain": "delicious = 아주 맛있는"
+},
+{
+"id": "b195",
+"unit": 10,
+"lv": 2,
+"q": "A: What would you like to have?\nB: ___",
+"options": [
+"I'd like to have the fruit salad.",
+"I'm good at cooking.",
+"It's sweet.",
+"I want to be a cook."
+],
+"answer": 0,
+"explain": "무엇을 먹고 싶은지 물으면 I'd like to have ~.로 대답해요."
+},
+{
+"id": "b196",
+"unit": 10,
+"lv": 2,
+"q": "A: How's the curry?\nB: ___",
+"options": [
+"It's spicy.",
+"It's on Friday.",
+"I'd like curry.",
+"It's next to the bank."
+],
+"answer": 0,
+"explain": "맛을 물으면 It's + 맛.으로 대답해요."
+},
+{
+"id": "b197",
+"unit": 10,
+"lv": 2,
+"q": "I'd like to ___ the pizza.",
+"options": [
+"have",
+"has",
+"having",
+"had"
+],
+"answer": 0,
+"explain": "I'd like to + 동사원형"
+},
+{
+"id": "b198",
+"unit": 10,
+"lv": 2,
+"q": "___ would you like to have?",
+"options": [
+"What",
+"How",
+"Where",
+"When"
+],
+"answer": 0,
+"explain": "What would you like to have? = 무엇을 먹고 싶니?"
+},
+{
+"id": "b199",
+"unit": 10,
+"lv": 2,
+"q": "\"How's the soup?\"의 뜻은?",
+"options": [
+"수프 맛이 어때?",
+"수프 어디 있어?",
+"수프 얼마야?",
+"수프 먹을래?"
+],
+"answer": 0,
+"explain": "How's the ~? = ~은 (맛이) 어때?"
+},
+{
+"id": "b200",
+"unit": 10,
+"lv": 2,
+"q": "\"I'd\"는 무엇을 줄인 말인가요?",
+"options": [
+"I would",
+"I did",
+"I do",
+"I am"
+],
+"answer": 0,
+"explain": "I'd like to ~ = I would like to ~"
+},
+{
+"id": "b201",
+"unit": 10,
+"lv": 3,
+"q": "A: What would you like to have?\nB: I'd like to have the fried rice.\nA: How's the fried rice?\nB: It's salty.\n\n볶음밥 맛은?",
+"options": [
+"짜다",
+"달다",
+"맵다",
+"시다"
+],
+"answer": 0,
+"explain": "salty = 짠"
+},
+{
+"id": "b202",
+"unit": 10,
+"lv": 3,
+"q": "Menu: Fruit Salad (sweet) · Kimchi Stew (spicy) · Lemonade (sour)\n\nA: I'd like to have something sweet.\nA에게 알맞은 메뉴는?",
+"options": [
+"Fruit Salad",
+"Kimchi Stew",
+"Lemonade",
+"알 수 없다"
+],
+"answer": 0,
+"explain": "sweet = 달콤한 → Fruit Salad"
+},
+{
+"id": "b203",
+"unit": 10,
+"lv": 3,
+"q": "A: I'd like to have the ice cream.\nB: Okay. ___\nA: Yes, please. Thank you.",
+"options": [
+"Here you are.",
+"Sorry?",
+"It's spicy.",
+"How often?"
+],
+"answer": 0,
+"explain": "음식을 건넬 때 Here you are."
+},
+{
+"id": "b204",
+"unit": 10,
+"lv": 3,
+"q": "바르게 쓴 문장은?",
+"options": [
+"I'd like to have the noodles.",
+"I'd like have to the noodles.",
+"I like to'd have the noodles.",
+"I'd like to has the noodles."
+],
+"answer": 0,
+"explain": "I'd like to have + 음식."
+},
+{
+"id": "b205",
+"unit": 11,
+"lv": 1,
+"q": "\"송편\"을 영어로 하면?",
+"options": [
+"songpyeon",
+"tteokguk",
+"hanbok",
+"gat"
+],
+"answer": 0,
+"explain": "송편 = songpyeon"
+},
+{
+"id": "b206",
+"unit": 11,
+"lv": 1,
+"q": "\"한복\"을 영어로 하면?",
+"options": [
+"hanbok",
+"hanji",
+"kimchi",
+"sikhye"
+],
+"answer": 0,
+"explain": "한복 = hanbok"
+},
+{
+"id": "b207",
+"unit": 11,
+"lv": 1,
+"q": "\"traditional\"의 뜻은?",
+"options": [
+"전통적인",
+"현대의",
+"재미있는",
+"유명한"
+],
+"answer": 0,
+"explain": "traditional = 전통적인"
+},
+{
+"id": "b208",
+"unit": 11,
+"lv": 1,
+"q": "\"투호\"를 영어로 하면?",
+"options": [
+"Tuho",
+"Yut",
+"Jegi",
+"Gonggi"
+],
+"answer": 0,
+"explain": "투호 = Tuho (화살을 항아리에 던져 넣는 놀이)"
+},
+{
+"id": "b209",
+"unit": 11,
+"lv": 1,
+"q": "\"Chuseok\"은 무엇인가요?",
+"options": [
+"추석",
+"설날",
+"한글날",
+"단오"
+],
+"answer": 0,
+"explain": "Chuseok = 추석"
+},
+{
+"id": "b210",
+"unit": 11,
+"lv": 1,
+"q": "\"hanji\"는 무엇인가요?",
+"options": [
+"한지(전통 종이)",
+"한복",
+"한옥",
+"한식"
+],
+"answer": 0,
+"explain": "hanji = 한지"
+},
+{
+"id": "b211",
+"unit": 11,
+"lv": 2,
+"q": "A: Do you know about songpyeon?\nB: ___",
+"options": [
+"Yes, I do.",
+"Yes, I am.",
+"Yes, it is.",
+"Yes, I can."
+],
+"answer": 0,
+"explain": "Do you know ~? → Yes, I do. / No, I don't."
+},
+{
+"id": "b212",
+"unit": 11,
+"lv": 2,
+"q": "Do you know ___ hanbok?",
+"options": [
+"about",
+"at",
+"for",
+"in"
+],
+"answer": 0,
+"explain": "Do you know about ~? = ~에 대해 아니?"
+},
+{
+"id": "b213",
+"unit": 11,
+"lv": 2,
+"q": "___ don't we play Yut together?",
+"options": [
+"Why",
+"What",
+"How",
+"Who"
+],
+"answer": 0,
+"explain": "Why don't we ~? = 우리 ~하는 게 어때?"
+},
+{
+"id": "b214",
+"unit": 11,
+"lv": 2,
+"q": "\"우리 함께 송편 만드는 게 어때?\"를 영어로 하면?",
+"options": [
+"Why don't we make songpyeon together?",
+"Why we don't make songpyeon?",
+"What don't we make songpyeon?",
+"Why don't we songpyeon make?"
+],
+"answer": 0,
+"explain": "Why don't we + 동사원형 + together?"
+},
+{
+"id": "b215",
+"unit": 11,
+"lv": 2,
+"q": "A: Why don't we wear hanbok?\nB: ___",
+"options": [
+"That's a good idea.",
+"No, I don't know.",
+"It's spicy.",
+"I'm in the sixth grade."
+],
+"answer": 0,
+"explain": "좋다고 할 때 That's a good idea!"
+},
+{
+"id": "b216",
+"unit": 11,
+"lv": 2,
+"q": "\"No, I don't.\"는 어떤 질문에 대한 대답인가요?",
+"options": [
+"Do you know about Tuho?",
+"Are you happy?",
+"Can you swim?",
+"Is it sweet?"
+],
+"answer": 0,
+"explain": "Do you ~? → Yes, I do. / No, I don't."
+},
+{
+"id": "b217",
+"unit": 11,
+"lv": 3,
+"q": "A: Do you know about sikhye?\nB: No, I don't. What is it?\nA: It's a traditional Korean drink. It's sweet.\n\n식혜는 무엇인가요?",
+"options": [
+"달콤한 한국 전통 음료",
+"매운 한국 음식",
+"한국 전통 놀이",
+"한국 전통 옷"
+],
+"answer": 0,
+"explain": "a traditional Korean drink = 한국 전통 음료"
+},
+{
+"id": "b218",
+"unit": 11,
+"lv": 3,
+"q": "We eat songpyeon on Chuseok. Songpyeon is a rice cake.\n\n추석에 먹는 것은?",
+"options": [
+"송편",
+"떡국",
+"김치",
+"식혜"
+],
+"answer": 0,
+"explain": "We eat songpyeon on Chuseok."
+},
+{
+"id": "b219",
+"unit": 11,
+"lv": 3,
+"q": "A: Why don't we play Tuho?\nB: Sounds good! How can I play it?\nA: ___ the arrows into the jar.",
+"options": [
+"Throw",
+"Eat",
+"Wear",
+"Make"
+],
+"answer": 0,
+"explain": "투호는 화살을 항아리에 던져(throw) 넣어요."
+},
+{
+"id": "b220",
+"unit": 11,
+"lv": 3,
+"q": "바르게 쓴 문장은?",
+"options": [
+"Do you know about kimchi?",
+"Do you know kimchi about?",
+"Are you know about kimchi?",
+"Do you knows about kimchi?"
+],
+"answer": 0,
+"explain": "Do you know about + ~?"
+},
+{
+"id": "b221",
+"unit": 12,
+"lv": 1,
+"q": "\"save\"의 뜻은?",
+"options": [
+"구하다, 아끼다",
+"버리다",
+"사다",
+"만들다"
+],
+"answer": 0,
+"explain": "save = 구하다, 아끼다. save water = 물을 아끼다"
+},
+{
+"id": "b222",
+"unit": 12,
+"lv": 1,
+"q": "\"recycle\"의 뜻은?",
+"options": [
+"재활용하다",
+"버리다",
+"고치다",
+"빌리다"
+],
+"answer": 0,
+"explain": "recycle = 재활용하다"
+},
+{
+"id": "b223",
+"unit": 12,
+"lv": 1,
+"q": "\"trash\"의 뜻은?",
+"options": [
+"쓰레기",
+"나무",
+"물",
+"공기"
+],
+"answer": 0,
+"explain": "trash = 쓰레기"
+},
+{
+"id": "b224",
+"unit": 12,
+"lv": 1,
+"q": "\"plant trees\"의 뜻은?",
+"options": [
+"나무를 심다",
+"나무를 베다",
+"꽃을 따다",
+"풀을 뽑다"
+],
+"answer": 0,
+"explain": "plant trees = 나무를 심다"
+},
+{
+"id": "b225",
+"unit": 12,
+"lv": 1,
+"q": "\"turn off\"의 뜻은?",
+"options": [
+"끄다",
+"켜다",
+"열다",
+"닫다"
+],
+"answer": 0,
+"explain": "turn off the light = 불을 끄다"
+},
+{
+"id": "b226",
+"unit": 12,
+"lv": 1,
+"q": "\"plastic bag\"의 뜻은?",
+"options": [
+"비닐봉지",
+"종이 가방",
+"장바구니",
+"물병"
+],
+"answer": 0,
+"explain": "plastic bag = 비닐봉지"
+},
+{
+"id": "b227",
+"unit": 12,
+"lv": 2,
+"q": "We ___ save water.",
+"options": [
+"should",
+"shouldn't",
+"don't",
+"are"
+],
+"answer": 0,
+"explain": "We should ~ = 우리는 ~해야 해요."
+},
+{
+"id": "b228",
+"unit": 12,
+"lv": 2,
+"q": "Don't forget ___ turn off the light.",
+"options": [
+"to",
+"at",
+"for",
+"on"
+],
+"answer": 0,
+"explain": "Don't forget to ~ = ~하는 것을 잊지 마."
+},
+{
+"id": "b229",
+"unit": 12,
+"lv": 2,
+"q": "\"우리는 나무를 심어야 해.\"를 영어로 하면?",
+"options": [
+"We should plant trees.",
+"We plant should trees.",
+"We should planting trees.",
+"We shouldn't plant trees."
+],
+"answer": 0,
+"explain": "We should + 동사원형."
+},
+{
+"id": "b230",
+"unit": 12,
+"lv": 2,
+"q": "A: What should we do for the Earth?\nB: ___",
+"options": [
+"We should recycle cans.",
+"I'd like to have pizza.",
+"I like winter.",
+"It's on Monday."
+],
+"answer": 0,
+"explain": "환경을 위해 해야 할 일을 We should ~.로 말해요."
+},
+{
+"id": "b231",
+"unit": 12,
+"lv": 2,
+"q": "\"Don't use plastic bags.\"의 뜻은?",
+"options": [
+"비닐봉지를 쓰지 마세요.",
+"비닐봉지를 쓰세요.",
+"비닐봉지를 재활용하세요.",
+"비닐봉지를 사세요."
+],
+"answer": 0,
+"explain": "Don't + 동사원형 = ~하지 마세요"
+},
+{
+"id": "b232",
+"unit": 12,
+"lv": 2,
+"q": "We should ___ the bus.",
+"options": [
+"take",
+"takes",
+"taking",
+"took"
+],
+"answer": 0,
+"explain": "should + 동사원형"
+},
+{
+"id": "b233",
+"unit": 12,
+"lv": 3,
+"q": "A: Don't forget to turn off the water.\nB: ___ I will.",
+"options": [
+"Okay.",
+"No, thanks.",
+"Sorry?",
+"Here you are."
+],
+"answer": 0,
+"explain": "알겠다고 할 때 Okay. I will."
+},
+{
+"id": "b234",
+"unit": 12,
+"lv": 3,
+"q": "Save the Earth!\n1. Save water.\n2. Recycle paper and cans.\n3. Walk or ride a bike.\n\n여기에 없는 것은?",
+"options": [
+"나무 심기",
+"물 아끼기",
+"종이·캔 재활용",
+"걷거나 자전거 타기"
+],
+"answer": 0,
+"explain": "plant trees는 목록에 없어요."
+},
+{
+"id": "b235",
+"unit": 12,
+"lv": 3,
+"q": "The Earth is sick. We should pick up trash. We shouldn't waste water.\n\nshouldn't waste water의 뜻은?",
+"options": [
+"물을 낭비하면 안 된다",
+"물을 마셔야 한다",
+"물을 사야 한다",
+"물을 버려야 한다"
+],
+"answer": 0,
+"explain": "shouldn't = ~하면 안 된다, waste = 낭비하다"
+},
+{
+"id": "b236",
+"unit": 12,
+"lv": 3,
+"q": "바르게 쓴 문장은?",
+"options": [
+"We should save energy.",
+"We should saves energy.",
+"We should to save energy.",
+"We saving should energy."
+],
+"answer": 0,
+"explain": "should 뒤에는 동사원형"
+}
+],
+"words": {
+"1": [
+[
+"grade",
+"학년"
+],
+[
+"floor",
+"층"
+],
+[
+"music",
+"음악"
+],
+[
+"science",
+"과학"
+],
+[
+"library",
+"도서관"
+],
+[
+"third",
+"세 번째"
+],
+[
+"classroom",
+"교실"
+],
+[
+"nurse",
+"간호사"
+]
+],
+"2": [
+[
+"pilot",
+"비행기 조종사"
+],
+[
+"baker",
+"제빵사"
+],
+[
+"scientist",
+"과학자"
+],
+[
+"writer",
+"작가"
+],
+[
+"actor",
+"배우"
+],
+[
+"singer",
+"가수"
+],
+[
+"doctor",
+"의사"
+],
+[
+"cook",
+"요리사"
+]
+],
+"3": [
+[
+"festival",
+"축제"
+],
+[
+"birthday",
+"생일"
+],
+[
+"October",
+"10월"
+],
+[
+"March",
+"3월"
+],
+[
+"December",
+"12월"
+],
+[
+"talent",
+"재능"
+],
+[
+"trip",
+"여행"
+],
+[
+"July",
+"7월"
+]
+],
+"4": [
+[
+"curly",
+"곱슬곱슬한"
+],
+[
+"straight",
+"곧은, 생머리의"
+],
+[
+"glasses",
+"안경"
+],
+[
+"short",
+"짧은"
+],
+[
+"skirt",
+"치마"
+],
+[
+"shirt",
+"셔츠"
+],
+[
+"hair",
+"머리카락"
+],
+[
+"wearing",
+"입고 있는"
+]
+],
+"5": [
+[
+"once",
+"한 번"
+],
+[
+"twice",
+"두 번"
+],
+[
+"exercise",
+"운동하다"
+],
+[
+"week",
+"일주일"
+],
+[
+"often",
+"자주"
+],
+[
+"teeth",
+"이(치아)"
+],
+[
+"month",
+"달, 월"
+],
+[
+"every",
+"매, 모든"
+]
+],
+"6": [
+[
+"vacation",
+"방학"
+],
+[
+"visit",
+"방문하다"
+],
+[
+"camping",
+"캠핑"
+],
+[
+"summer",
+"여름"
+],
+[
+"travel",
+"여행하다"
+],
+[
+"beach",
+"해변"
+],
+[
+"swim",
+"수영하다"
+],
+[
+"picture",
+"사진"
+]
+],
+"7": [
+[
+"season",
+"계절"
+],
+[
+"winter",
+"겨울"
+],
+[
+"spring",
+"봄"
+],
+[
+"fall",
+"가을"
+],
+[
+"because",
+"왜냐하면"
+],
+[
+"skiing",
+"스키 타기"
+],
+[
+"flower",
+"꽃"
+],
+[
+"snow",
+"눈"
+]
+],
+"8": [
+[
+"faster",
+"더 빠른"
+],
+[
+"taller",
+"키가 더 큰"
+],
+[
+"heavy",
+"무거운"
+],
+[
+"strong",
+"힘이 센"
+],
+[
+"bigger",
+"더 큰"
+],
+[
+"smaller",
+"더 작은"
+],
+[
+"slow",
+"느린"
+],
+[
+"than",
+"~보다"
+]
+],
+"9": [
+[
+"subway",
+"지하철"
+],
+[
+"museum",
+"박물관"
+],
+[
+"hospital",
+"병원"
+],
+[
+"train",
+"기차"
+],
+[
+"market",
+"시장"
+],
+[
+"straight",
+"똑바로"
+],
+[
+"block",
+"블록, 구역"
+],
+[
+"left",
+"왼쪽"
+]
+],
+"10": [
+[
+"sweet",
+"달콤한"
+],
+[
+"salty",
+"짠"
+],
+[
+"spicy",
+"매운"
+],
+[
+"sour",
+"신"
+],
+[
+"salad",
+"샐러드"
+],
+[
+"delicious",
+"아주 맛있는"
+],
+[
+"noodles",
+"국수"
+],
+[
+"soup",
+"수프"
+]
+],
+"11": [
+[
+"hanbok",
+"한복"
+],
+[
+"songpyeon",
+"송편"
+],
+[
+"kimchi",
+"김치"
+],
+[
+"Chuseok",
+"추석"
+],
+[
+"hanji",
+"한지"
+],
+[
+"together",
+"함께"
+],
+[
+"culture",
+"문화"
+],
+[
+"traditional",
+"전통적인"
+]
+],
+"12": [
+[
+"save",
+"구하다, 아끼다"
+],
+[
+"recycle",
+"재활용하다"
+],
+[
+"trash",
+"쓰레기"
+],
+[
+"plant",
+"심다"
+],
+[
+"energy",
+"에너지"
+],
+[
+"water",
+"물"
+],
+[
+"Earth",
+"지구"
+],
+[
+"plastic",
+"플라스틱"
+]
+]
+},
+"sos": {
+"0": [
+[
+"Help! We are on the roof. Please save us!",
+"도와주세요! 우리는 옥상에 있어요. 우리를 구해 주세요!"
+]
+],
+"1": [
+[
+"Help! We are on the roof of the school.",
+"도와주세요! 우리는 학교 옥상에 있어요."
+]
+],
+"2": [
+[
+"I want to be a pilot. Please save us!",
+"나는 조종사가 되고 싶어요. 우리를 구해 주세요!"
+]
+],
+"3": [
+[
+"Today is the fifth day. Please come now!",
+"오늘은 5일째예요. 지금 와 주세요!"
+]
+],
+"4": [
+[
+"I'm wearing a red cap. Please find me!",
+"나는 빨간 모자를 쓰고 있어요. 나를 찾아 주세요!"
+]
+],
+"5": [
+[
+"We exercise every day. We can run fast!",
+"우리는 매일 운동해요. 빨리 달릴 수 있어요!"
+]
+],
+"6": [
+[
+"We are going to go home. Please help us!",
+"우리는 집에 갈 거예요. 도와주세요!"
+]
+],
+"7": [
+[
+"It's cold on the roof. Please save us!",
+"옥상은 추워요. 우리를 구해 주세요!"
+]
+],
+"8": [
+[
+"The helicopter is faster than the zombies!",
+"헬리콥터는 좀비보다 빨라요!"
+]
+],
+"9": [
+[
+"Go straight and turn left. We are on the roof!",
+"쭉 가서 왼쪽으로 도세요. 우리는 옥상에 있어요!"
+]
+],
+"10": [
+[
+"I'd like to go home, please!",
+"나는 집에 가고 싶어요!"
+]
+],
+"11": [
+[
+"Do you know about Z-School? Please help us!",
+"Z-스쿨을 아나요? 도와주세요!"
+]
+],
+"12": [
+[
+"We should leave now. Don't forget to save us!",
+"우리는 지금 떠나야 해요. 우리를 구하는 것을 잊지 마세요!"
+]
+]
+}
+}

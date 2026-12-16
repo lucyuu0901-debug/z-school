@@ -295,3 +295,31 @@ img.mo-zero{left:578px!important;top:212px!important;width:444px!important;heigh
 .design-student .slot{background:url(img/v3/square.png) center/100% 100% no-repeat!important;width:70px;height:72px}
 .design-student .res div{background:url(img/v3/square.png) center/100% 100% no-repeat!important}
 .design-student #fb .msg{font-size:36px}.design-student #fb .exp{font-size:26px}.design-student #fb .reward{font-size:36px}
+/* 밤 단계 버튼 터치 오류 수정 */
+.design-student [data-scene="nt"] #nmap {
+  pointer-events: none;
+}
+
+.design-student [data-scene="nt"] #nmap .room:not(.locked) {
+  pointer-events: auto;
+}
+
+.design-student [data-scene="nt"] #panel {
+  z-index: 4;
+  pointer-events: auto;
+}
+
+.design-student [data-scene="nt"] #panel .step,
+.design-student [data-scene="nt"] #panel .btn {
+  touch-action: manipulation;
+  flex-shrink: 0;
+}
+
+.design-student [data-scene="nt"] #panel .hint {
+  min-width: 0;
+  max-width: 300px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 20px;
+  line-height: 1.15;
+}
